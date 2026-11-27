@@ -23,6 +23,9 @@ export default defineConfig({
   },
   reporter: [
     ['list'],
+    ...(process.env.ALIMS_JSON_REPORT
+      ? [['json', { outputFile: process.env.ALIMS_JSON_REPORT }] as ['json', { outputFile: string }]]
+      : []),
     ['html', { outputFolder: 'playwright-report/alims', open: 'never' }],
   ],
   outputDir: 'test-results/alims',
