@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: windows-latest
+    runs-on: [self-hosted, Windows, X64, alims-dev]
     steps:
       - name: Ambil kode proyek
         uses: actions/checkout@v4
@@ -41,7 +41,28 @@ jobs:
       - name: Pasang Chromium
         run: npx.cmd playwright install chromium
 
+      - name: Siapkan konfigurasi tenant QA
+        env:
+          QA_ENV: ${{ secrets.ALIMS_QA_ENV }}
+          QA_FIXTURES: ${{ secrets.ALIMS_QA_FIXTURES }}
+        run: |
+          if (!$env:QA_ENV -or !$env:QA_FIXTURES) {
+            throw 'Isi secrets ALIMS_QA_ENV dan ALIMS_QA_FIXTURES untuk suite lengkap.'
+          }
+          $null = $env:QA_FIXTURES | ConvertFrom-Json -ErrorAction Stop
+          Set-Content -LiteralPath .env -Value $env:QA_ENV -Encoding utf8NoBOM
+          Set-Content -LiteralPath fixtures.local.json -Value $env:QA_FIXTURES -Encoding utf8NoBOM
+
       - name: Jalankan spec yang dipilih
         env:
           SPEC_FILE: ${{ inputs.spec }}
         run: npm.cmd test -- "$env:SPEC_FILE"
+
+      - name: Bersihkan konfigurasi QA dari workspace runner
+        if: always()
+        run: |
+          foreach ($file in '.env', 'fixtures.local.json') {
+            if (Test-Path -LiteralPath $file) {
+              Remove-Item -LiteralPath $file -Force -ErrorAction Stop
+            }
+          }

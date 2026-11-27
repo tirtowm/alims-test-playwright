@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: windows-latest
+    runs-on: [self-hosted, Windows, X64, alims-dev]
     steps:
       - name: Ambil kode proyek
         uses: actions/checkout@v4
@@ -53,3 +53,12 @@ jobs:
           name: alims-report-${{ github.run_id }}-${{ github.run_attempt }}
           path: playwright-report/alims/
           if-no-files-found: error
+
+      - name: Bersihkan konfigurasi QA dari workspace runner
+        if: always()
+        run: |
+          foreach ($file in '.env', 'fixtures.local.json') {
+            if (Test-Path -LiteralPath $file) {
+              Remove-Item -LiteralPath $file -Force -ErrorAction Stop
+            }
+          }
