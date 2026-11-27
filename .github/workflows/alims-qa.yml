@@ -2,6 +2,20 @@ name: ALiMS QA
 
 on:
   workflow_dispatch:
+    inputs:
+      spec:
+        description: Pilih file tes ALiMS
+        required: true
+        type: choice
+        options:
+          - access-catalog.spec.ts
+          - circulation.spec.ts
+          - collections.spec.ts
+          - member.spec.ts
+          - navigation.spec.ts
+          - policy.spec.ts
+          - ui.spec.ts
+          - visits.spec.ts
 
 permissions:
   contents: read
@@ -24,5 +38,10 @@ jobs:
       - name: Periksa TypeScript
         run: npm.cmd run check
 
-      - name: Tampilkan daftar tes
-        run: npm.cmd run plan
+      - name: Pasang Chromium
+        run: npx.cmd playwright install chromium
+
+      - name: Jalankan spec yang dipilih
+        env:
+          SPEC_FILE: ${{ inputs.spec }}
+        run: npm.cmd test -- "$env:SPEC_FILE"
