@@ -221,14 +221,18 @@ test('AL-028 Audit perubahan lokasi @write @P2', async ({ session }) => {
   const f = fixture('AL-028'),
     p = await session('Admin'),
     name = fresh('Audit lokasi');
-  const openLocation = async () => {
-    const path=new URL(f.locationEditPath,'https://alims.dev.apu');
-    const code=path.searchParams.get('search')!;
-    path.searchParams.set('search','[Playwright]');
-    await p.goto(path.pathname+path.search);
-    await row(p,code).getByRole('button',{name:'Edit',exact:true}).click();
+  const searchLocations = async (search: string) => {
+    const path = new URL(f.locationEditPath, 'https://alims.dev.apu');
+    path.searchParams.set('search', search);
+    await p.goto(path.pathname + path.search);
   };
-  await openLocation();
+  await searchLocations('[Playwright]');
+  const firstEdit = row(p, '[Playwright]').getByRole('button', { name: 'Edit', exact: true }).first();
+  await expect(firstEdit, 'Hasil pencarian [Playwright] harus memiliki tombol Edit').toBeVisible();
+  await firstEdit.click();
+  const codeField = p.locator('[id$=".code"]:visible');
+  const code = await codeField.inputValue();
+  expect(code.trim()).not.toBe('');
   const field = p.locator('[id$=".label_en"]:visible');
   const original = await field.inputValue();
   expect(original).toMatch(/^\[Playwright\]/);
@@ -237,12 +241,25 @@ test('AL-028 Audit perubahan lokasi @write @P2', async ({ session }) => {
     await action(p, f.saveLabel);
     await expect(field).toBeHidden();
     await p.goto('/staff/audit');
-    await expect(p.locator('main')).toContainText(name);
-    await expect(p.locator('main')).toContainText(f.staffName);
+    const event = row(p, name).filter({ has: p.getByRole('cell', { name: 'Record updated', exact: true }) });
+    await expect(event).toHaveCount(1);
+    await expect(event.getByRole('cell', { name: f.staffName, exact: true })).toBeVisible();
   } finally {
-    await openLocation();
+    await searchLocations(name);
+    const selected = row(p, name);
+    await expect(selected).toHaveCount(1);
+    await selected.getByRole('button', { name: 'Edit', exact: true }).click();
+    await expect(codeField).toHaveValue(code);
+    await expect(field).toHaveValue(name);
     await field.fill(original);
     await action(p, f.saveLabel);
+    await expect(field).toBeHidden();
+    await searchLocations(original);
+    const restored = row(p, original).filter({ hasText: code });
+    await expect(restored).toHaveCount(1);
+    await restored.getByRole('button', { name: 'Edit', exact: true }).click();
+    await expect(codeField).toHaveValue(code);
+    await expect(field).toHaveValue(original);
   }
 });
 test('AL-029 Terima edisi serial @write @P2', async ({ session }) => {

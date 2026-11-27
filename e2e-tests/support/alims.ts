@@ -1,7 +1,6 @@
 import {
   test as base,
   expect,
-  type BrowserContext,
   type Page,
 } from '@playwright/test';
 import scenarios from '../data/cases.json';
@@ -37,46 +36,28 @@ export async function login(page: Page, role: Exclude<Role, 'Publik' | 'QaA' | '
   );
 }
 type Session = (role: SessionRole) => Promise<Page>;
-type Sessions = Map<Role, Awaited<ReturnType<BrowserContext['storageState']>>>;
-export const test = base.extend<{ session: Session }, { authCache: Sessions }>({
-  authCache: [
-    async ({}, use) => {
-      await use(new Map());
-    },
-    { scope: 'worker' },
-  ],
-  session: async ({ browser, baseURL, authCache }, use) => {
+export const test = base.extend<{ session: Session }>({
+  session: async ({ browser, baseURL }, use) => {
     const pages = new Map<SessionRole, Page>();
     try {
       await use(async (role) => {
         const existing = pages.get(role);
         if (existing) return existing;
-        const state = role==='QaA'||role==='QaB'?undefined:authCache.get(role);
         const context = await browser.newContext({
           baseURL,
-          storageState: state,
           timezoneId: 'Asia/Jakarta',
           locale: 'en-US',
         });
         const page = await context.newPage();
         pages.set(role, page);
-        if (role !== 'Publik' && role !== 'QaA' && role !== 'QaB' && !state) {
+        if (role !== 'Publik' && role !== 'QaA' && role !== 'QaB') {
           await login(page, role);
-          authCache.set(role, await context.storageState());
         }
         return page;
       });
     } finally {
-      for (const [role, page] of pages) {
-        const context = page.context();
-        try {
-          if (role !== 'Publik' && role !== 'QaA' && role !== 'QaB') {
-            if (page.isClosed() || new URL(page.url()).pathname.endsWith('/login')) authCache.delete(role);
-            else authCache.set(role, await context.storageState());
-          }
-        } finally {
-          await context.close();
-        }
+      for (const page of pages.values()) {
+        await page.context().close();
       }
     }
   },
