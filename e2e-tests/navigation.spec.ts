@@ -1,6 +1,27 @@
 import { test, expect, login, type Role } from './support/alims';
 import routes from './data/routes.json';
-import { type Page } from '@playwright/test';
+import { type BrowserContext, type Page } from '@playwright/test';
+
+type NavigationStates = Map<Role, Awaited<ReturnType<BrowserContext['storageState']>>>;
+const navigationTest = test.extend<{
+  navigationPage: (role: Role) => Promise<Page>;
+}, { navigationStates: NavigationStates }>({
+  navigationStates: [async ({}, use) => { await use(new Map()); }, { scope: 'worker' }],
+  navigationPage: async ({ browser, baseURL, navigationStates }, use) => {
+    let context: BrowserContext | undefined;
+    try {
+      await use(async role => {
+        context = await browser.newContext({
+          baseURL, storageState: navigationStates.get(role),
+          timezoneId: 'Asia/Jakarta', locale: 'en-US',
+        });
+        return context.newPage();
+      });
+    } finally {
+      await context?.close();
+    }
+  },
+});
 
 async function inventory(page: Page) {
   return page
@@ -28,19 +49,25 @@ for (const [index, route] of routes.entries()) {
     role === 'Admin' ? 'AL-004' : role === 'Member' ? 'AL-005' : 'Publik';
   const ui =
     role === 'Publik' ? '' : 'UI-' + String(index + 1).padStart(3, '0');
-  test(
+  navigationTest(
     id + ' ' + ui + ' ' + role + ' ' + path + ' @navigation @P0',
-    async ({ session }, info) => {
-      let page = await session(role);
+    async ({ navigationPage, navigationStates }, info) => {
+      let page = await navigationPage(role);
       let target = path;
       if (role === 'Publik') await page.goto(path);
       else {
         const dashboard = role === 'Admin' ? '/admin' : '/member';
+        const authenticate = async () => {
+          navigationStates.delete(role);
+          await login(page, role);
+          navigationStates.set(role, await page.context().storageState());
+        };
+        if (!navigationStates.has(role)) await authenticate();
         const followFromDashboard = async () => {
         await page.goto(dashboard);
         if (new URL(page.url()).pathname === dashboard + '/login') {
           await info.attach('sesi-dashboard', { body: 'Sesi sebelumnya kembali ke login sebelum menu diklik.' });
-          await login(page, role);
+          await authenticate();
         }
         await expect(page).toHaveURL(u => u.pathname === dashboard);
         const links = page.locator('a[href]');
@@ -96,7 +123,7 @@ for (const [index, route] of routes.entries()) {
         await followFromDashboard();
         if(new URL(page.url()).pathname.endsWith('/login') && !target.endsWith('/login')){
           await info.attach('redirect-login',{body:'Sesi dikembalikan ke login saat membuka '+target});
-          await login(page,role);
+          await authenticate();
           await followFromDashboard();
         }
       }
