@@ -1,0 +1,55 @@
+name: ALiMS QA - Semua Skenario
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alims-qa-full
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - name: Ambil kode proyek
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Pasang dependensi
+        run: npm.cmd ci
+
+      - name: Periksa TypeScript
+        run: npm.cmd run check
+
+      - name: Pasang Chromium
+        run: npx.cmd playwright install chromium
+
+      - name: Siapkan konfigurasi tenant QA
+        env:
+          QA_ENV: ${{ secrets.ALIMS_QA_ENV }}
+          QA_FIXTURES: ${{ secrets.ALIMS_QA_FIXTURES }}
+        run: |
+          if (!$env:QA_ENV -or !$env:QA_FIXTURES) {
+            throw 'Isi secrets ALIMS_QA_ENV dan ALIMS_QA_FIXTURES untuk suite lengkap.'
+          }
+          $null = $env:QA_FIXTURES | ConvertFrom-Json -ErrorAction Stop
+          Set-Content -LiteralPath .env -Value $env:QA_ENV -Encoding utf8NoBOM
+          Set-Content -LiteralPath fixtures.local.json -Value $env:QA_FIXTURES -Encoding utf8NoBOM
+
+      - name: Jalankan semua skenario
+        run: npm.cmd test
+
+      - name: Simpan laporan HTML Playwright
+        if: ${{ !cancelled() && hashFiles('playwright-report/alims/index.html') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: alims-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: playwright-report/alims/
+          if-no-files-found: error
