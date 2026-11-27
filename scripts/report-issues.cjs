@@ -1,8 +1,8 @@
 const fs = require('node:fs');
 const { createHash } = require('node:crypto');
 
-module.exports = async function reportIssues({ github, context }) {
-  const report = JSON.parse(fs.readFileSync(process.env.ALIMS_JSON_REPORT, 'utf8'));
+module.exports = async function reportIssues({ github, context, reportFile = process.env.ALIMS_JSON_REPORT }) {
+  const report = JSON.parse(fs.readFileSync(reportFile, 'utf8'));
   const failures = [];
   function visit(suite, parents) {
     for (const spec of suite.specs || []) {
