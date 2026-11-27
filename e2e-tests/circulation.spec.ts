@@ -1,0 +1,245 @@
+import {openPortal,newCatalog,newCopy,newBorrower} from './support/setup';
+import { seedLoans, newIncident } from './support/incidents';
+import {
+  test,
+  expect,
+  fixture,
+  writes,
+  visit,
+  login,
+  button,
+  input,
+  row,
+  action,
+  fresh,
+} from './support/alims';
+import { checkout, quickReturn, memberDesk } from './support/circulation';
+for (const id of ['AL-012', 'AL-020', 'AL-023']) {
+  test(
+    id + ' Sirkulasi eksemplar @write ' + (id === 'AL-012' ? '@P0' : '@P1'),
+    async ({ session }) => {
+      writes();
+      const f = fixture(id),
+        staff = await session('Admin');
+      // Account provisioning and two separate copy wizards are part of these scenarios.
+      test.setTimeout(180000);
+      const catalog=await newCatalog(staff,id);
+      const barcode=await newCopy(staff,catalog.title);
+      const secondBarcode=id==='AL-020'?await newCopy(staff,catalog.title):'';
+      const portal=id==='AL-012'?await session('QaA'):undefined;
+      const memberNumber=await newBorrower(staff,id,portal);
+      await checkout(staff, memberNumber, barcode);
+      try {
+        if (id === 'AL-012') {
+          const loan = row(staff, barcode)
+            .filter({ hasText: /On loan/i })
+            .first();
+          const due=(await loan.getByRole('cell').filter({hasText:'Renewals:'}).innerText()).match(/\b\d{2} [A-Z][a-z]{2} \d{4}\b/)?.[0];
+          if(!due) throw Error('Tanggal jatuh tempo awal tidak tampil');
+          const expected=new Date(due+' 12:00:00 GMT+0700');
+          expected.setUTCDate(expected.getUTCDate()+7);
+          const renewedDue=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(expected);
+          await loan.getByRole('link', { name: 'Renew' }).click();
+          await button(staff, 'Confirm renewal').click();
+          const member = portal!;
+          await member.goto('/member/history');
+          await expect(member.locator('main')).toContainText(barcode);
+          await expect(member.locator('main')).toContainText('Due date: '+renewedDue);
+        } else if (id === 'AL-020') {
+          const pub = await session('Publik');
+          await pub.goto(catalog.bookPath);
+          for (const [code, state] of [
+            [barcode, /On loan/i],
+            [secondBarcode, /Available|On shelf/i],
+          ]) {
+            await expect(
+              pub
+                .locator('.availability-row')
+                .filter({ hasText: code as string }),
+            ).toContainText(state as RegExp);
+          }
+        } else {
+          await staff.goto('/admin');
+          await staff
+            .getByRole('link', { name: /Active loans.*View list/is })
+            .first()
+            .click();
+          await expect(staff).toHaveURL(/status=active/);
+          await expect(row(staff, barcode).first()).toBeVisible();
+          await staff.goto('/staff/reports/services?type=loans&member='+encodeURIComponent(memberNumber));
+          await expect(staff.locator('main')).toContainText(barcode);
+        }
+      } finally {
+        await quickReturn(staff, barcode);
+      }
+      await staff.goto('/staff/circulation?'+new URLSearchParams({member_number:memberNumber,section:'history',status:'returned',barcode}));
+      await expect(
+        row(staff, barcode)
+          .filter({ hasText: /Returned/i })
+          .first(),
+      ).toBeVisible();
+    },
+  );
+}
+for (const [id, kind] of [
+  ['AL-032', 'damaged'],
+  ['AL-033', 'lost'],
+]) {
+  test(
+    id + ' Pencatatan ' + kind + ' @write ' + '@P0',
+    async ({ session }) => {
+      writes();
+      const f = fixture(id),
+        staff = await session('Admin');
+      test.setTimeout(900000);
+      const [barcode] = await seedLoans(staff,id,f.memberNumber,1);
+      await staff.goto('/staff/circulation?'+new URLSearchParams({member_number:f.memberNumber,barcode}));
+      const loan = row(staff,barcode).filter({has:button(staff,'Special handling')});
+      await expect(loan).toHaveCount(1);
+      await loan.getByRole('button',{name:'Special handling'}).click();
+      const form=loan.locator('form').filter({has:button(staff,'Save handling record')});
+      await form.locator('[name=kind]').selectOption(kind);
+      await form.locator('[name=amount]').fill(f.amount);
+      await form.locator('[name=reason]').fill('[Playwright] '+barcode);
+      await form.locator('[name=recommendation]').fill('[Playwright] Pemeriksaan '+barcode);
+      await form.getByRole('checkbox').check();
+      await form.getByRole('button',{name:'Save handling record'}).click();
+      await staff.goto('/staff/incidents?q='+barcode);
+      const incident=row(staff,barcode);
+      await expect(incident).toHaveCount(1);
+      await incident.getByRole('link',{name:'Review case'}).click();
+      await expect(staff.locator('main')).toContainText(kind==='lost'?'Lost':'Damaged');
+      await expect(staff.locator('main')).toContainText('No charge has been recorded for this incident.');
+      await expect(staff.locator('main')).toContainText(f.memberNumber);
+      const member=await session('Member');
+      const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());
+      await openPortal(member,'/member/history?from='+today+'&to='+today+'&status=all','Member');
+      await expect(member.getByText(barcode,{exact:true})).toBeVisible();
+    },
+  );
+}
+async function decide(p: import('@playwright/test').Page, decision:'approve'|'reject') {
+  await expect(p.getByText('Awaiting approval',{exact:true})).toBeVisible();
+  const form=p.locator('form[action*="/staff/incident-assessments/"]').filter({has:button(p,'Approve')});
+  await form.locator('[name=reason]').fill(fresh(decision));
+  await form.locator('button[value="'+decision+'"]').click();
+  await expect(p.getByText(decision==='approve'?'Approved':'Rejected',{exact:true}).first()).toBeVisible();
+}
+for (const scenario of ['AL-016','AL-034']) {
+  test(scenario + (scenario==='AL-016' ? ' Tagihan kehilangan @write @P1' : ' Keputusan approval rusak/hilang @write @P0'), async ({session}, info)=>{
+    writes();
+    test.setTimeout(900000);
+    const staff=await session('Admin');
+    const f=fixture('AL-016');
+    const cases: ['lost'|'damaged','approve'|'reject'][] = scenario==='AL-016'
+      ? [['lost','approve']]
+      : [['damaged','approve'],['damaged','reject'],['lost','approve'],['lost','reject']];
+    const codes=await seedLoans(staff,scenario,f.memberNumber,cases.length);
+    const reviewer=await session('Approver');
+    for (const [i,[kind,decision]] of cases.entries()) {
+      const incident=await newIncident(staff,f.memberNumber,codes[i],kind,f.amount);
+      await reviewer.goto(incident);
+      await expect(reviewer.locator('main')).toContainText('[Playwright] '+codes[i]);
+      await decide(reviewer,decision);
+      await reviewer.reload();
+      const detail=await reviewer.locator('main').innerText();
+      const charge=detail.match(/Charge & payments\s+#(\d+)\b/)?.[1];
+      if(decision==='approve') expect(charge).toBeTruthy();
+      else {
+        expect(charge).toBeUndefined();
+        expect(detail).toContain('No charge has been recorded for this incident.');
+      }
+      const result={scenario,barcode:codes[i],incident,kind,decision,charge:charge??null};
+      console.log(JSON.stringify(result));
+      await info.attach(codes[i]+'.json',{body:JSON.stringify(result),contentType:'application/json'});
+      if(scenario==='AL-016'){
+        const member=await session('Member');
+        await member.goto('/member#charges');
+        if(new URL(member.url()).pathname.endsWith('/login')){await login(member,'Member');await member.goto('/member#charges');}
+        await expect(member.locator('#charges').getByText('Lost #'+charge+' · Outstanding: '+f.expectedCharge,{exact:true})).toBeVisible();
+        const report = await chargeTransactions(staff,f.memberNumber,charge!);
+        expect(report.filter(r=>r['Transaction']==='Charge').map(r=>r['Amount (IDR)'])).toEqual([f.expectedCharge]);
+      }
+    }
+  });
+}
+async function chargeTransactions(staff:import('@playwright/test').Page, member:string, id:string) {
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());
+  await visit(staff,'/staff/reports/services?'+new URLSearchParams({type:'fines',member,from:today,to:today}));
+  const results:Record<string,string>[]=[];
+  do {
+    const table=staff.locator('table').filter({has:staff.getByRole('columnheader',{name:'Charge ID',exact:true})});
+    const headers=(await table.locator('thead th').allTextContents()).map(s=>s.trim());
+    expect(headers).toContain('Charge ID');
+    const entries=await table.locator('tbody tr').evaluateAll(rows=>rows.map(r=>Array.from(r.querySelectorAll('td'),c=>c.innerText.trim())));
+    for(const cells of entries){
+      const record=Object.fromEntries(headers.map((h,i)=>[h,cells[i]]));
+      if(record['Charge ID']===id && record['Member number']===member) results.push(record);
+    }
+    const next=staff.getByRole('link',{name:/^Next/});
+    if(!await next.count()) break;
+    await next.click();
+  } while(true);
+  return results;
+}
+test('AL-035 Pembayaran denda @write @P0', async ({ session }, info) => {
+  writes();
+  test.setTimeout(900000);
+  const f = fixture('AL-035');
+  const staff = await session('Admin');
+  const member = await session('Member');
+  const ledger = member.locator('#charges');
+  async function readLedger() {
+    if (new URL(member.url()).pathname === '/member') await member.reload();
+    else await member.goto('/member#charges');
+    if(new URL(member.url()).pathname.endsWith('/login')) {
+      await login(member,'Member');
+      await member.goto('/member#charges');
+    }
+    return ledger.innerText();
+  }
+  const overdueIds = (s:string) => Array.from(s.matchAll(/Overdue #(\d+) · Outstanding:/g), m=>m[1]);
+  const prior = new Set(overdueIds(await readLedger()));
+  const [barcode] = await seedLoans(staff,'AL-035',f.memberNumber,1,Number(f.amount));
+  const newIds = overdueIds(await readLedger()).filter(id=>!prior.has(id));
+  expect(newIds,'Satu tagihan overdue baru untuk anggota uji').toHaveLength(1);
+  const id = newIds[0];
+  const reference = '[Playwright] Pembayaran '+barcode;
+  const deskPath = '/staff/circulation?section=charges&member_number='+f.memberNumber;
+  const charge = staff.locator('tr').filter({has:staff.locator('th[scope=row] small').filter({hasText:new RegExp('^#'+id+'$')})});
+  async function checkBalance(paid:boolean) {
+    const balance = paid ? f.zeroBalance : f.displayAmount;
+    await readLedger();
+    await expect(ledger.getByText('Overdue #'+id+' · Outstanding: '+balance,{exact:true})).toBeVisible();
+    const rows=await chargeTransactions(staff,f.memberNumber,id);
+    expect(rows).toHaveLength(paid?2:1);
+    const amounts=rows.map(r=>[r['Transaction'],r['Amount (IDR)']]);
+    expect(amounts).toContainEqual(['Charge',f.displayAmount]);
+    if(paid){
+      expect(amounts).toContainEqual(['Payment','-'+f.displayAmount]);
+      expect(rows.find(r=>r.Transaction==='Payment')!.Description).toBe(reference);
+    }
+    expect(amounts.reduce((sum,[,amount])=>sum+Number(amount.replace(/,/g,'')),0)).toBe(Number(balance.replace(/,/g,'')));
+  }
+  await checkBalance(false);
+  await staff.goto(deskPath);
+  await charge.getByRole('button',{name:/Transactions & adjustments/}).click();
+  await charge.locator('summary').filter({hasText:'Record settlement'}).click();
+  const form=charge.locator('form').filter({has:button(staff,'Record settlement')});
+  await form.locator('[name=kind]').selectOption('payment');
+  await form.locator('[name=amount]').fill(f.amount);
+  await form.locator('[name=reason]').fill(reference);
+  await form.getByRole('button',{name:'Record settlement'}).click();
+  const dialog=staff.getByRole('dialog');
+  if(await dialog.isVisible()) await dialog.getByRole('button',{name:'Confirm',exact:true}).click();
+  await checkBalance(true);
+  await staff.goto(deskPath);
+  await charge.getByRole('button',{name:/Transactions & adjustments/}).click();
+  const payment=charge.locator('tr').filter({has:staff.getByText(reference,{exact:true})});
+  await expect(payment).toHaveCount(1);
+  const paymentId=(await payment.locator('th, td').first().innerText()).match(/Payment\s+#(\d+)/)?.[1];
+  expect(paymentId).toBeTruthy();
+  const result={barcode,chargeId:id,paymentId,before:f.displayAmount,after:f.zeroBalance,reference};
+  console.log('AL-035',JSON.stringify(result));
+  await info.attach('pembayaran.json',{body:JSON.stringify(result),contentType:'application/json'});
+});

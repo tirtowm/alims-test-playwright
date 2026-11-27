@@ -1,0 +1,26 @@
+{
+  "name": "alims-test-playwright",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "npm test -- --ui",
+    "report": "playwright show-report playwright-report/alims",
+    "smoke": "playwright test --grep @public",
+    "plan": "playwright test --list",
+    "check": "tsc --noEmit",
+    "coverage": "node scripts/check-plan.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.9",
+    "csv-parse": "^7.0.3",
+    "exceljs": "^4.4.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,14 @@
+
+Running 7 tests using 1 worker
+
+(node:30980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e-tests\navigation.spec.ts:31:3 › AL-004 UI-035 Admin /staff/comments @navigation @P0 (4.4s)
+  ok 2 e2e-tests\navigation.spec.ts:31:3 › AL-004 UI-045 Admin /staff/extra/bibliography/workbook @navigation @P0 (2.1s)
+  ok 3 e2e-tests\navigation.spec.ts:31:3 › AL-004 UI-047 Admin /staff/extra/item/workbook @navigation @P0 (2.0s)
+  ok 4 e2e-tests\navigation.spec.ts:31:3 › AL-004 UI-057 Admin /staff/extra/member/workbook @navigation @P0 (3.6s)
+  ok 5 e2e-tests\navigation.spec.ts:31:3 › AL-004 UI-077 Admin /staff/reports/services?type=classification @navigation @P0 (2.1s)
+  ok 6 e2e-tests\navigation.spec.ts:31:3 › AL-004 UI-081 Admin /staff/reports/services?type=finance_summary @navigation @P0 (2.7s)
+  ok 7 e2e-tests\navigation.spec.ts:31:3 › AL-004 UI-101 Admin /admin/material-types @navigation @P0 (2.7s)
+
+  7 passed (20.4s)

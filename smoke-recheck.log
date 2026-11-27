@@ -1,0 +1,27 @@
+
+Running 20 tests using 1 worker
+
+(node:25280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 e2e-tests\access-catalog.spec.ts:6:1 › AL-001 UI-148 Login admin @P0 (2.6s)
+  ok  2 e2e-tests\access-catalog.spec.ts:12:1 › AL-002 UI-147 UI-153 Login dan logout member @P0 (2.7s)
+  ok  3 e2e-tests\ui.spec.ts:19:3 › UI-126 Home @public (1.3s)
+  ok  4 e2e-tests\ui.spec.ts:19:3 › UI-127 Catalog @public (1.5s)
+  ok  5 e2e-tests\ui.spec.ts:19:3 › UI-128 Library @public (1.2s)
+  ok  6 e2e-tests\ui.spec.ts:19:3 › UI-129 Help @public (1.3s)
+  ok  7 e2e-tests\ui.spec.ts:19:3 › UI-130 Member login @public (1.3s)
+  ok  8 e2e-tests\ui.spec.ts:19:3 › UI-131 Visitor register @public (1.4s)
+  ok  9 e2e-tests\ui.spec.ts:19:3 › UI-132 Librarian access @public (1.4s)
+  ok 10 e2e-tests\ui.spec.ts:19:3 › UI-133 Library catalog @public (1.5s)
+  ok 11 e2e-tests\ui.spec.ts:19:3 › UI-134 About the library @public (1.6s)
+  ok 12 e2e-tests\ui.spec.ts:19:3 › UI-135 Search guide @public (1.5s)
+  ok 13 e2e-tests\ui.spec.ts:19:3 › UI-136 Member area @public (1.7s)
+  ok 14 e2e-tests\ui.spec.ts:19:3 › UI-138 Browse all collections @public (2.4s)
+  ok 15 e2e-tests\ui.spec.ts:35:1 › UI-140 Back to catalog @public (1.2s)
+  ok 16 e2e-tests\ui.spec.ts:40:1 › UI-141 Cite @public (874ms)
+  ok 17 e2e-tests\ui.spec.ts:50:1 › UI-142 Share @public (726ms)
+  ok 18 e2e-tests\ui.spec.ts:67:1 › UI-143 Download MARCXML @public (1.4s)
+  ok 19 e2e-tests\ui.spec.ts:83:1 › UI-144 Request to borrow meminta login @public (1.4s)
+  ok 20 e2e-tests\ui.spec.ts:88:1 › UI-146 Register kiosk @public (1.3s)
+
+  20 passed (31.2s)

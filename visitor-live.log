@@ -1,0 +1,45 @@
+
+Running 4 tests using 1 worker
+
+(node:27644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 e2e-tests\visits.spec.ts:10:5 › AL-022 AL-041 UI-145 publik mencatat Member @write @P1 (7.6s)
+  ok 2 e2e-tests\visits.spec.ts:10:5 › AL-022 AL-041 UI-145 publik mencatat Guest @write @P1 (5.6s)
+  ok 3 e2e-tests\visits.spec.ts:10:5 › AL-043 staf mencatat Member @write @P1 (5.7s)
+  x  4 e2e-tests\visits.spec.ts:10:5 › AL-044 staf mencatat Guest @write @P1 (5.1s)
+
+
+  1) e2e-tests\visits.spec.ts:10:5 › AL-044 staf mencatat Guest @write @P1 ─────────────────────────
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 0
+    Received array:  []
+
+      106 |         expect((await saved).status()).toBeLessThan(400);
+      107 |         const after = await matchingRows();
+    > 108 |         expect(after).toHaveLength(before.length + 1);
+          |                       ^
+      109 |         const added = after.filter(
+      110 |           (entry) => !before.some((old) => old.id === entry.id),
+      111 |         );
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\visits.spec.ts:108:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\visitor-live\visits-AL-044-staf-mencatat-Guest-write-P1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\visitor-live\visits-AL-044-staf-mencatat-Guest-write-P1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\visitor-live\visits-AL-044-staf-mencatat-Guest-write-P1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\visitor-live\visits-AL-044-staf-mencatat-Guest-write-P1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e-tests\visits.spec.ts:10:5 › AL-044 staf mencatat Guest @write @P1 ──────────────────────────
+  3 passed (24.9s)

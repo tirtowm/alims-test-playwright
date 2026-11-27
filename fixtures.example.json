@@ -1,0 +1,246 @@
+{
+  "shared": {},
+  "AL-008": {
+    "bookPath": "ISI_bookPath",
+    "title": "[Playwright] Metode Riset QA",
+    "saveLabel": "Save",
+    "addListLabel": "Add to reading list",
+    "listItemSelector": "article"
+  },
+  "AL-009": {
+    "title": "[Playwright] Metode Riset QA",
+    "listItemSelector": "article",
+    "submitListLabel": "Submit request",
+    "memberName": "[Playwright] Member A",
+    "readyLabel": "Mark ready",
+    "expectedRequestState": "Ready for collection",
+    "requestItemSelector": "article"
+  },
+  "AL-010": {
+    "title": "[Playwright] Metode Riset QA",
+    "blockedTitle": "[Playwright] Referensi Terbatas QA",
+    "listItemSelector": "article",
+    "submitListLabel": "Submit request",
+    "rejection": "ISI_rejection"
+  },
+  "AL-011": {
+    "title": "[Playwright] Metode Riset QA",
+    "listItemSelector": "article",
+    "submitListLabel": "Submit request",
+    "memberBName": "[Playwright] Member B",
+    "expectedRequestState": "Ready for collection",
+    "requestItemSelector": "article"
+  },
+  "AL-012": {
+    "memberNumber": "ISI_memberNumber",
+    "barcode": "ISI_barcode",
+    "renewedDue": "ISI_renewedDue"
+  },
+  "AL-013": {
+    "from": "ISI_from",
+    "to": "ISI_to",
+    "status": "Returned",
+    "expectedBarcodes": "ISI_expectedBarcodes",
+    "otherBarcode": "ISI_otherBarcode",
+    "csvBarcodeColumn": "Barcode",
+    "csvStatusColumn": "Status",
+    "csvStatus": "Returned",
+    "csvDelimiter": ","
+  },
+  "AL-014": {
+    "from": "ISI_from",
+    "end366": "ISI_end366",
+    "end367": "ISI_end367",
+    "rangeError": "ISI_rangeError",
+    "afterMidnightBarcode": "ISI_afterMidnightBarcode",
+    "beforeMidnightBarcode": "ISI_beforeMidnightBarcode"
+  },
+  "AL-015": {
+    "notificationSelector": "article",
+    "notificationLabel": "ISI_notificationLabel",
+    "receiptRef": "ISI_receiptRef"
+  },
+  "AL-016": {
+    "memberNumber": "ISI_memberNumber",
+    "barcode": "ISI_barcode",
+    "amount": "10000",
+    "memberName": "[Playwright] Member A",
+    "expectedCharge": "ISI_nominal_di_portal"
+  },
+  "AL-017": {
+    "purposeA": "[Playwright] Bebas pustaka A",
+    "purposeB": "[Playwright] Bebas pustaka B",
+    "correctionLabel": "ISI_correctionLabel",
+    "issueLabel": "ISI_issueLabel"
+  },
+  "AL-018": {
+    "bookPath": "/catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8",
+    "readerSelector": "iframe, canvas, [data-reader]"
+  },
+  "AL-019": {
+    "bookPath": "ISI_bookPath",
+    "title": "[Playwright] Metode Riset QA",
+    "borrowDigitalLabel": "ISI_borrowDigitalLabel"
+  },
+  "AL-020": {
+    "memberNumber": "ISI_memberNumber",
+    "barcode": "ISI_barcode",
+    "secondBarcode": "ISI_secondBarcode",
+    "bookPath": "ISI_bookPath"
+  },
+  "AL-021": {
+    "memberNumber": "ISI_memberNumber"
+  },
+  "AL-022": {
+    "memberNumber": "ISI_memberNumber",
+    "location": "Main library"
+  },
+  "AL-023": {
+    "memberNumber": "ISI_memberNumber",
+    "barcode": "ISI_barcode"
+  },
+  "AL-024": {
+    "addLocationLabel": "Add location",
+    "locationNameLabel": "Name",
+    "saveLabel": "Save changes",
+    "copyEditPath": "ISI_copyEditPath",
+    "barcode": "ISI_barcode",
+    "bookPath": "ISI_bookPath"
+  },
+  "AL-025": {
+    "stocktakePath": "ISI_stocktakePath",
+    "barcode": "ISI_barcode",
+    "unknownBarcode": "PW-UNKNOWN-QA",
+    "scanLabel": "Scan",
+    "unknownMessage": "ISI_unknownMessage"
+  },
+  "AL-026": {
+    "importFile": "ISI_path_workbook_dari_template_ALiMS",
+    "importError": "ISI_importError",
+    "importMode": "partial",
+    "newBarcode1": "ISI_newBarcode1",
+    "previewLabel": "Preview import",
+    "confirmImportLabel": "Confirm import"
+  },
+  "AL-027": {
+    "barcode": "ISI_barcode",
+    "queueLabelsAction": "ISI_queueLabelsAction",
+    "queueBarcodeAction": "ISI_queueBarcodeAction"
+  },
+  "AL-028": {
+    "locationEditPath": "ISI_locationEditPath",
+    "locationNameLabel": "Name",
+    "saveLabel": "Save changes",
+    "staffName": "ISI_staffName"
+  },
+  "AL-029": {
+    "subscriptionPath": "ISI_subscriptionPath",
+    "issue": "ISI_issue",
+    "receiveLabel": "Receive"
+  },
+  "AL-030": {
+    "barcode": "ISI_barcode",
+    "method": "ISI_method",
+    "supplier": "[Playwright] Pemasok QA"
+  },
+  "AL-031": {
+    "bookPath": "ISI_bookPath",
+    "commentLabel": "Comment",
+    "submitCommentLabel": "Submit comment",
+    "approveCommentLabel": "Approve",
+    "hideCommentLabel": "Hide"
+  },
+  "AL-032": {
+    "memberNumber": "ISI_memberNumber",
+    "barcode": "ISI_barcode",
+    "amount": "10000"
+  },
+  "AL-033": {
+    "memberNumber": "ISI_memberNumber",
+    "barcode": "ISI_barcode",
+    "amount": "10000"
+  },
+  "AL-034": {
+    "damaged_approve": "ISI_damaged_approve",
+    "damaged_reject": "ISI_damaged_reject",
+    "lost_approve": "ISI_lost_approve",
+    "lost_reject": "ISI_lost_reject"
+  },
+  "AL-035": {
+    "memberNumber": "ISI_memberNumber",
+    "chargeReference": "ISI_chargeReference",
+    "outstanding": "10,000",
+    "amount": "10000",
+    "zeroBalance": "0.00",
+    "displayAmount": "ISI_nominal_di_laporan"
+  },
+  "AL-036": {
+    "newMemberNumber": "ISI_newMemberNumber",
+    "newMemberEmail": "ISI_email_unik_untuk_run_ini",
+    "memberType": "ISI_memberType",
+    "memberSaveLabel": "Create"
+  },
+  "AL-037": {
+    "newISBN": "ISI_newISBN",
+    "author": "[Playwright] Penulis QA",
+    "materialType": "Book"
+  },
+  "AL-038": {
+    "newBarcode1": "ISI_newBarcode1",
+    "newBarcode2": "ISI_newBarcode2",
+    "title": "[Playwright] Metode Riset QA",
+    "catalogLabel": "Catalog record",
+    "location": "Main library",
+    "copySaveLabel": "Create",
+    "duplicateError": "ISI_duplicateError",
+    "bookPath": "ISI_bookPath"
+  },
+  "AL-039": {
+    "title": "[Playwright] Metode Riset QA",
+    "catalogLabel": "Catalog record",
+    "assetTitleLabel": "Title",
+    "pdfPath": "test-assets/sample.pdf",
+    "accessLabel": "Access",
+    "accessLevel": "Member",
+    "assetSaveLabel": "Create",
+    "bookPath": "ISI_bookPath",
+    "readerSelector": "iframe, canvas, [data-reader]"
+  },
+  "AL-040": {
+    "assetTitle": "[Playwright] Dokumen QA",
+    "from": "ISI_from",
+    "to": "ISI_to",
+    "provider": "[Playwright] Penyedia QA",
+    "activateLabel": "Activate",
+    "activeStatus": "Active",
+    "title": "[Playwright] Metode Riset QA",
+    "bookPath": "ISI_bookPath",
+    "borrowDigitalLabel": "ISI_borrowDigitalLabel"
+  },
+  "AL-041": {
+    "memberNumber": "ISI_memberNumber",
+    "location": "Main library"
+  },
+  "AL-042": {
+    "memberNumber": "ISI_memberNumber",
+    "barcode": "ISI_barcode",
+    "secondBarcode": "ISI_secondBarcode",
+    "testMemberType": "ISI_testMemberType",
+    "previousPolicy": "ISI_previousPolicy",
+    "previousPolicyPath": "ISI_previousPolicyPath",
+    "policyDraftPath": "ISI_policyDraftPath",
+    "expectedDue": "ISI_expectedDue",
+    "quotaError": "ISI_quotaError",
+    "quotaLabel": "ISI_quotaLabel",
+    "durationLabel": "ISI_durationLabel",
+    "savePolicyLabel": "ISI_savePolicyLabel",
+    "activateLabel": "Activate"
+  },
+  "AL-043": {
+    "memberNumber": "ISI_memberNumber",
+    "location": "Main library"
+  },
+  "AL-044": {
+    "location": "Main library"
+  }
+}

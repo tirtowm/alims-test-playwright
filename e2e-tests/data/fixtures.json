@@ -1,0 +1,98 @@
+[
+  {
+    "ID": "ADM",
+    "Asal": "Eksisting • eksplorasi",
+    "Nilai atau pola": "tirto1",
+    "Penggunaan dan batasan": "Login pustakawan. Ambil sandi dari secret saat eksekusi."
+  },
+  {
+    "ID": "MEM",
+    "Asal": "Eksisting • eksplorasi",
+    "Nilai atau pola": "tirtoC • tirtoc@yopmail.com",
+    "Penggunaan dan batasan": "Login dan baca profil. Hak digital dan status keanggotaan perlu diperiksa ulang."
+  },
+  {
+    "ID": "DEMO",
+    "Asal": "Eksisting • eksplorasi",
+    "Nilai atau pola": "[DEMO VIEWER] Academic reading",
+    "Penggunaan dan batasan": "Halaman detail pernah menampilkan No copies recorded dan Read document. Verifikasi kembali saat memakai."
+  },
+  {
+    "ID": "HIST",
+    "Asal": "Eksisting • eksplorasi",
+    "Nilai atau pola": "[DUMMY] Strategi Literasi Informasi Mahasiswa • 00301020260019",
+    "Penggunaan dan batasan": "Contoh riwayat Returned. Pertahankan nol awal barcode dan validasi ulang status."
+  },
+  {
+    "ID": "PAIR",
+    "Asal": "Usulan baru",
+    "Nilai atau pola": "[Playwright] Member A {run} / [Playwright] Member B {run}",
+    "Penggunaan dan batasan": "Dua identitas SSO uji unik dengan membership aktif. Siapkan kuota sesuai kasus dan pisahkan sesi."
+  },
+  {
+    "ID": "BOOK",
+    "Asal": "Usulan baru",
+    "Nilai atau pola": "[Playwright] Metode Riset {run}",
+    "Penggunaan dan batasan": "Pengarang [Playwright] Penulis {run}. ISBN-13 valid unik dari fixture factory, barcode PW{run}01 dan PW{run}02. Untuk antrean sediakan hanya satu salinan."
+  },
+  {
+    "ID": "BLOCK",
+    "Asal": "Usulan baru",
+    "Nilai atau pola": "[Playwright] Referensi Terbatas {run}",
+    "Penggunaan dan batasan": "Atur jenis koleksi dengan aturan yang menolak peminjaman untuk A."
+  },
+  {
+    "ID": "TIME",
+    "Asal": "Usulan baru",
+    "Nilai atau pola": "[Playwright] Riwayat WIB {run}",
+    "Penggunaan dan batasan": "Siapkan dua transaksi A pada 23.59 dan 00.01 WIB hari berikutnya di tenant fixture. Tentukan awal/akhir periode sesuai aturan aplikasi."
+  },
+  {
+    "ID": "LIC",
+    "Asal": "Usulan baru",
+    "Nilai atau pola": "[Playwright] Lisensi Digital {run}",
+    "Penggunaan dan batasan": "Satu file digital uji, satu kursi lisensi, dua member yang berhak."
+  },
+  {
+    "ID": "VIS",
+    "Asal": "Usulan baru",
+    "Nilai atau pola": "[Playwright] Tamu {run}",
+    "Penggunaan dan batasan": "Tipe Guest, tujuan Reading. Gunakan lokasi aktif. Untuk cabang Member gunakan nomor A."
+  },
+  {
+    "ID": "LOC",
+    "Asal": "Usulan baru",
+    "Nilai atau pola": "[Playwright] Lokasi QA {run}",
+    "Penggunaan dan batasan": "Lokasi khusus fixture, digunakan oleh eksemplar BOOK."
+  },
+  {
+    "ID": "IMPORT",
+    "Asal": "Usulan baru",
+    "Nilai atau pola": "[Playwright] Impor {run}.xlsx",
+    "Penggunaan dan batasan": "Baris 1 berisi judul BOOK dan barcode unik. Baris 2 kosongkan kolom wajib pada template. Baris 3 ulangi barcode baris 1."
+  },
+  {
+    "ID": "SER",
+    "Asal": "Usulan baru",
+    "Nilai atau pola": "[Playwright] Jurnal QA {run} / [Playwright] Pemasok {run}",
+    "Penggunaan dan batasan": "Langganan edisi 01 dan pemasok pengadaan uji. Gunakan nomor referensi berisi ID run."
+  },
+  {
+    "ID": "APPROVAL",
+    "Asal": "Usulan baru",
+    "Nilai atau pola": "[Playwright] Penyetuju {run}",
+    "Penggunaan dan batasan": "Siapkan akun penyetuju terpisah dari pengaju dan satu kasus per keputusan."
+  },
+  {
+    "ID": "FINE",
+    "Asal": "Usulan baru",
+    "Nilai atau pola": "[Playwright] Denda {run}",
+    "Penggunaan dan batasan": "Contoh saldo awal Rp10.000, pembayaran Rp10.000, sisa Rp0 pada ledger uji."
+  },
+  {
+    "ID": "RULE",
+    "Asal": "Usulan baru",
+    "Nilai atau pola": "[Playwright] Tipe Pinjam {run}",
+    "Penggunaan dan batasan": "Kuota 1, durasi contoh 7 hari. Tentukan tanggal jatuh tempo acuan berdasarkan kalender sebelum checkout."
+  }
+]

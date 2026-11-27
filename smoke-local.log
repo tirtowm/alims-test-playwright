@@ -1,0 +1,688 @@
+
+Running 20 tests using 1 worker
+
+(node:8180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 e2e-tests\access-catalog.spec.ts:6:1 › AL-001 UI-148 Login admin @P0 (3.2s)
+(node:30488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 e2e-tests\access-catalog.spec.ts:12:1 › AL-002 UI-147 UI-153 Login dan logout member @P0 (233ms)
+(node:14812) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 e2e-tests\ui.spec.ts:19:3 › UI-126 Home @public (249ms)
+(node:20284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   4 e2e-tests\ui.spec.ts:19:3 › UI-127 Catalog @public (237ms)
+(node:5680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 e2e-tests\ui.spec.ts:19:3 › UI-128 Library @public (224ms)
+(node:1108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 e2e-tests\ui.spec.ts:19:3 › UI-129 Help @public (231ms)
+(node:25696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   7 e2e-tests\ui.spec.ts:19:3 › UI-130 Member login @public (220ms)
+(node:3452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   8 e2e-tests\ui.spec.ts:19:3 › UI-131 Visitor register @public (229ms)
+(node:19900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   9 e2e-tests\ui.spec.ts:19:3 › UI-132 Librarian access @public (258ms)
+(node:3124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 e2e-tests\ui.spec.ts:19:3 › UI-133 Library catalog @public (241ms)
+(node:31868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  11 e2e-tests\ui.spec.ts:19:3 › UI-134 About the library @public (217ms)
+(node:3868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  12 e2e-tests\ui.spec.ts:19:3 › UI-135 Search guide @public (244ms)
+(node:29080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 e2e-tests\ui.spec.ts:19:3 › UI-136 Member area @public (273ms)
+(node:11892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  14 e2e-tests\ui.spec.ts:19:3 › UI-138 Browse all collections @public (237ms)
+(node:22908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  15 e2e-tests\ui.spec.ts:35:1 › UI-140 Back to catalog @public (223ms)
+(node:5088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  16 e2e-tests\ui.spec.ts:40:1 › UI-141 Cite @public (245ms)
+(node:17048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  17 e2e-tests\ui.spec.ts:50:1 › UI-142 Share @public (259ms)
+(node:10644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  18 e2e-tests\ui.spec.ts:67:1 › UI-143 Download MARCXML @public (288ms)
+(node:17124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  19 e2e-tests\ui.spec.ts:83:1 › UI-144 Request to borrow meminta login @public (280ms)
+(node:24336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  20 e2e-tests\ui.spec.ts:88:1 › UI-146 Register kiosk @public (295ms)
+
+
+  1) e2e-tests\access-catalog.spec.ts:6:1 › AL-001 UI-148 Login admin @P0 ──────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/admin/login
+    Call log:
+      - navigating to "https://alims.dev.apu/admin/login", waiting until "load"
+
+
+       at support\alims.ts:29
+
+      27 |   }[role];
+      28 |   const staff = role === 'Admin' || role === 'Approver';
+    > 29 |   await page.goto(staff ? '/admin/login' : '/member/login');
+         |              ^
+      30 |   await page.locator('[name=identifier]').fill(env(prefix + '_USER'));
+      31 |   await page.getByLabel('Password').fill(env(prefix + '_PASSWORD'));
+      32 |   await page.getByRole('button', { name: /Sign in/i }).click();
+        at login (C:\Tirto\playwright\alims-test-playwright\e2e-tests\support\alims.ts:29:14)
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\access-catalog.spec.ts:7:9
+
+    Error Context: test-results\alims\access-catalog-AL-001-UI-148-Login-admin-P0\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\access-catalog-AL-001-UI-148-Login-admin-P0\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\access-catalog-AL-001-UI-148-Login-admin-P0\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e-tests\access-catalog.spec.ts:12:1 › AL-002 UI-147 UI-153 Login dan logout member @P0 ──────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/member/login
+    Call log:
+      - navigating to "https://alims.dev.apu/member/login", waiting until "load"
+
+
+       at support\alims.ts:29
+
+      27 |   }[role];
+      28 |   const staff = role === 'Admin' || role === 'Approver';
+    > 29 |   await page.goto(staff ? '/admin/login' : '/member/login');
+         |              ^
+      30 |   await page.locator('[name=identifier]').fill(env(prefix + '_USER'));
+      31 |   await page.getByLabel('Password').fill(env(prefix + '_PASSWORD'));
+      32 |   await page.getByRole('button', { name: /Sign in/i }).click();
+        at login (C:\Tirto\playwright\alims-test-playwright\e2e-tests\support\alims.ts:29:14)
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\access-catalog.spec.ts:13:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\access-catalog-AL-002-UI-1-af553--Login-dan-logout-member-P0\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\access-catalog-AL-002-UI-1-af553--Login-dan-logout-member-P0\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\access-catalog-AL-002-UI-1-af553--Login-dan-logout-member-P0\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\access-catalog-AL-002-UI-1-af553--Login-dan-logout-member-P0\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) e2e-tests\ui.spec.ts:19:3 › UI-126 Home @public ───────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/
+    Call log:
+      - navigating to "https://alims.dev.apu/", waiting until "load"
+
+
+      18 | for (const [id, label, path] of links)
+      19 |   test(id + ' ' + label + ' @public', async ({ page }) => {
+    > 20 |     await page.goto('/');
+         |                ^
+      21 |     const links = page
+      22 |       .getByRole('link', {
+      23 |         name: new RegExp('^' + label + '(?:\\s*[↗→])?$', 'i'),
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:20:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-126-Home-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-126-Home-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-126-Home-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-126-Home-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) e2e-tests\ui.spec.ts:19:3 › UI-127 Catalog @public ────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/
+    Call log:
+      - navigating to "https://alims.dev.apu/", waiting until "load"
+
+
+      18 | for (const [id, label, path] of links)
+      19 |   test(id + ' ' + label + ' @public', async ({ page }) => {
+    > 20 |     await page.goto('/');
+         |                ^
+      21 |     const links = page
+      22 |       .getByRole('link', {
+      23 |         name: new RegExp('^' + label + '(?:\\s*[↗→])?$', 'i'),
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:20:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-127-Catalog-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-127-Catalog-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-127-Catalog-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-127-Catalog-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) e2e-tests\ui.spec.ts:19:3 › UI-128 Library @public ────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/
+    Call log:
+      - navigating to "https://alims.dev.apu/", waiting until "load"
+
+
+      18 | for (const [id, label, path] of links)
+      19 |   test(id + ' ' + label + ' @public', async ({ page }) => {
+    > 20 |     await page.goto('/');
+         |                ^
+      21 |     const links = page
+      22 |       .getByRole('link', {
+      23 |         name: new RegExp('^' + label + '(?:\\s*[↗→])?$', 'i'),
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:20:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-128-Library-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-128-Library-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-128-Library-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-128-Library-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) e2e-tests\ui.spec.ts:19:3 › UI-129 Help @public ───────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/
+    Call log:
+      - navigating to "https://alims.dev.apu/", waiting until "load"
+
+
+      18 | for (const [id, label, path] of links)
+      19 |   test(id + ' ' + label + ' @public', async ({ page }) => {
+    > 20 |     await page.goto('/');
+         |                ^
+      21 |     const links = page
+      22 |       .getByRole('link', {
+      23 |         name: new RegExp('^' + label + '(?:\\s*[↗→])?$', 'i'),
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:20:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-129-Help-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-129-Help-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-129-Help-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-129-Help-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) e2e-tests\ui.spec.ts:19:3 › UI-130 Member login @public ───────────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/
+    Call log:
+      - navigating to "https://alims.dev.apu/", waiting until "load"
+
+
+      18 | for (const [id, label, path] of links)
+      19 |   test(id + ' ' + label + ' @public', async ({ page }) => {
+    > 20 |     await page.goto('/');
+         |                ^
+      21 |     const links = page
+      22 |       .getByRole('link', {
+      23 |         name: new RegExp('^' + label + '(?:\\s*[↗→])?$', 'i'),
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:20:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-130-Member-login-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-130-Member-login-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-130-Member-login-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-130-Member-login-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) e2e-tests\ui.spec.ts:19:3 › UI-131 Visitor register @public ───────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/
+    Call log:
+      - navigating to "https://alims.dev.apu/", waiting until "load"
+
+
+      18 | for (const [id, label, path] of links)
+      19 |   test(id + ' ' + label + ' @public', async ({ page }) => {
+    > 20 |     await page.goto('/');
+         |                ^
+      21 |     const links = page
+      22 |       .getByRole('link', {
+      23 |         name: new RegExp('^' + label + '(?:\\s*[↗→])?$', 'i'),
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:20:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-131-Visitor-register-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-131-Visitor-register-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-131-Visitor-register-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-131-Visitor-register-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) e2e-tests\ui.spec.ts:19:3 › UI-132 Librarian access @public ───────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/
+    Call log:
+      - navigating to "https://alims.dev.apu/", waiting until "load"
+
+
+      18 | for (const [id, label, path] of links)
+      19 |   test(id + ' ' + label + ' @public', async ({ page }) => {
+    > 20 |     await page.goto('/');
+         |                ^
+      21 |     const links = page
+      22 |       .getByRole('link', {
+      23 |         name: new RegExp('^' + label + '(?:\\s*[↗→])?$', 'i'),
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:20:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-132-Librarian-access-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-132-Librarian-access-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-132-Librarian-access-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-132-Librarian-access-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) e2e-tests\ui.spec.ts:19:3 › UI-133 Library catalog @public ───────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/
+    Call log:
+      - navigating to "https://alims.dev.apu/", waiting until "load"
+
+
+      18 | for (const [id, label, path] of links)
+      19 |   test(id + ' ' + label + ' @public', async ({ page }) => {
+    > 20 |     await page.goto('/');
+         |                ^
+      21 |     const links = page
+      22 |       .getByRole('link', {
+      23 |         name: new RegExp('^' + label + '(?:\\s*[↗→])?$', 'i'),
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:20:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-133-Library-catalog-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-133-Library-catalog-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-133-Library-catalog-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-133-Library-catalog-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) e2e-tests\ui.spec.ts:19:3 › UI-134 About the library @public ─────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/
+    Call log:
+      - navigating to "https://alims.dev.apu/", waiting until "load"
+
+
+      18 | for (const [id, label, path] of links)
+      19 |   test(id + ' ' + label + ' @public', async ({ page }) => {
+    > 20 |     await page.goto('/');
+         |                ^
+      21 |     const links = page
+      22 |       .getByRole('link', {
+      23 |         name: new RegExp('^' + label + '(?:\\s*[↗→])?$', 'i'),
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:20:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-134-About-the-library-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-134-About-the-library-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-134-About-the-library-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-134-About-the-library-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) e2e-tests\ui.spec.ts:19:3 › UI-135 Search guide @public ──────────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/
+    Call log:
+      - navigating to "https://alims.dev.apu/", waiting until "load"
+
+
+      18 | for (const [id, label, path] of links)
+      19 |   test(id + ' ' + label + ' @public', async ({ page }) => {
+    > 20 |     await page.goto('/');
+         |                ^
+      21 |     const links = page
+      22 |       .getByRole('link', {
+      23 |         name: new RegExp('^' + label + '(?:\\s*[↗→])?$', 'i'),
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:20:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-135-Search-guide-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-135-Search-guide-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-135-Search-guide-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-135-Search-guide-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) e2e-tests\ui.spec.ts:19:3 › UI-136 Member area @public ───────────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/
+    Call log:
+      - navigating to "https://alims.dev.apu/", waiting until "load"
+
+
+      18 | for (const [id, label, path] of links)
+      19 |   test(id + ' ' + label + ' @public', async ({ page }) => {
+    > 20 |     await page.goto('/');
+         |                ^
+      21 |     const links = page
+      22 |       .getByRole('link', {
+      23 |         name: new RegExp('^' + label + '(?:\\s*[↗→])?$', 'i'),
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:20:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-136-Member-area-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-136-Member-area-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-136-Member-area-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-136-Member-area-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) e2e-tests\ui.spec.ts:19:3 › UI-138 Browse all collections @public ────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/
+    Call log:
+      - navigating to "https://alims.dev.apu/", waiting until "load"
+
+
+      18 | for (const [id, label, path] of links)
+      19 |   test(id + ' ' + label + ' @public', async ({ page }) => {
+    > 20 |     await page.goto('/');
+         |                ^
+      21 |     const links = page
+      22 |       .getByRole('link', {
+      23 |         name: new RegExp('^' + label + '(?:\\s*[↗→])?$', 'i'),
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:20:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-138-Browse-all-collections-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-138-Browse-all-collections-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-138-Browse-all-collections-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-138-Browse-all-collections-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) e2e-tests\ui.spec.ts:35:1 › UI-140 Back to catalog @public ───────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8
+    Call log:
+      - navigating to "https://alims.dev.apu/catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8", waiting until "load"
+
+
+      34 |   });
+      35 | test('UI-140 Back to catalog @public', async ({ page }) => {
+    > 36 |   await page.goto(detail);
+         |              ^
+      37 |   await page.getByRole('link', { name: /Back to catalog/ }).click();
+      38 |   await expect(page.locator('#catalog-search')).toBeVisible();
+      39 | });
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:36:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-140-Back-to-catalog-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-140-Back-to-catalog-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-140-Back-to-catalog-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-140-Back-to-catalog-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) e2e-tests\ui.spec.ts:40:1 › UI-141 Cite @public ──────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8
+    Call log:
+      - navigating to "https://alims.dev.apu/catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8", waiting until "load"
+
+
+      39 | });
+      40 | test('UI-141 Cite @public', async ({ page }) => {
+    > 41 |   await page.goto(detail);
+         |              ^
+      42 |   await page
+      43 |     .locator('summary')
+      44 |     .filter({ hasText: /^Cite$/ })
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:41:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-141-Cite-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-141-Cite-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-141-Cite-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-141-Cite-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) e2e-tests\ui.spec.ts:50:1 › UI-142 Share @public ─────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8
+    Call log:
+      - navigating to "https://alims.dev.apu/catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8", waiting until "load"
+
+
+      52 |     origin: baseURL,
+      53 |   });
+    > 54 |   await page.goto(detail);
+         |              ^
+      55 |   await page
+      56 |     .locator('summary')
+      57 |     .filter({ hasText: /^Share$/ })
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:54:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-142-Share-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-142-Share-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-142-Share-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-142-Share-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) e2e-tests\ui.spec.ts:67:1 › UI-143 Download MARCXML @public ──────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8
+    Call log:
+      - navigating to "https://alims.dev.apu/catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8", waiting until "load"
+
+
+      66 | });
+      67 | test('UI-143 Download MARCXML @public', async ({ page }) => {
+    > 68 |   await page.goto(detail);
+         |              ^
+      69 |   const pending = page.waitForEvent('download');
+      70 |   await action(page, /Download MARCXML/);
+      71 |   const download = await pending;
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:68:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-143-Download-MARCXML-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-143-Download-MARCXML-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-143-Download-MARCXML-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-143-Download-MARCXML-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) e2e-tests\ui.spec.ts:83:1 › UI-144 Request to borrow meminta login @public ───────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8
+    Call log:
+      - navigating to "https://alims.dev.apu/catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8", waiting until "load"
+
+
+      82 | });
+      83 | test('UI-144 Request to borrow meminta login @public', async ({ page }) => {
+    > 84 |   await page.goto(detail);
+         |              ^
+      85 |   await page.getByRole('link', { name: 'Sign in', exact: true }).click();
+      86 |   await expect(page.getByLabel('Password')).toBeVisible();
+      87 | });
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:84:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-144-Request-to-borrow-meminta-login-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-144-Request-to-borrow-meminta-login-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-144-Request-to-borrow-meminta-login-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-144-Request-to-borrow-meminta-login-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) e2e-tests\ui.spec.ts:88:1 › UI-146 Register kiosk @public ────────────────────────────────────
+
+    Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://alims.dev.apu/visitor-register
+    Call log:
+      - navigating to "https://alims.dev.apu/visitor-register", waiting until "load"
+
+
+      87 | });
+      88 | test('UI-146 Register kiosk @public', async ({ page }) => {
+    > 89 |   await page.goto('/visitor-register');
+         |              ^
+      90 |   const link = page.getByRole('link', { name: /Open kiosk mode/ });
+      91 |   const target = await link.getAttribute('target');
+      92 |   const next =
+        at C:\Tirto\playwright\alims-test-playwright\e2e-tests\ui.spec.ts:89:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-146-Register-kiosk-public\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\alims\ui-UI-146-Register-kiosk-public\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\alims\ui-UI-146-Register-kiosk-public\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\alims\ui-UI-146-Register-kiosk-public\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20 failed
+    e2e-tests\access-catalog.spec.ts:6:1 › AL-001 UI-148 Login admin @P0 ───────────────────────────
+    e2e-tests\access-catalog.spec.ts:12:1 › AL-002 UI-147 UI-153 Login dan logout member @P0 ───────
+    e2e-tests\ui.spec.ts:19:3 › UI-126 Home @public ────────────────────────────────────────────────
+    e2e-tests\ui.spec.ts:19:3 › UI-127 Catalog @public ─────────────────────────────────────────────
+    e2e-tests\ui.spec.ts:19:3 › UI-128 Library @public ─────────────────────────────────────────────
+    e2e-tests\ui.spec.ts:19:3 › UI-129 Help @public ────────────────────────────────────────────────
+    e2e-tests\ui.spec.ts:19:3 › UI-130 Member login @public ────────────────────────────────────────
+    e2e-tests\ui.spec.ts:19:3 › UI-131 Visitor register @public ────────────────────────────────────
+    e2e-tests\ui.spec.ts:19:3 › UI-132 Librarian access @public ────────────────────────────────────
+    e2e-tests\ui.spec.ts:19:3 › UI-133 Library catalog @public ─────────────────────────────────────
+    e2e-tests\ui.spec.ts:19:3 › UI-134 About the library @public ───────────────────────────────────
+    e2e-tests\ui.spec.ts:19:3 › UI-135 Search guide @public ────────────────────────────────────────
+    e2e-tests\ui.spec.ts:19:3 › UI-136 Member area @public ─────────────────────────────────────────
+    e2e-tests\ui.spec.ts:19:3 › UI-138 Browse all collections @public ──────────────────────────────
+    e2e-tests\ui.spec.ts:35:1 › UI-140 Back to catalog @public ─────────────────────────────────────
+    e2e-tests\ui.spec.ts:40:1 › UI-141 Cite @public ────────────────────────────────────────────────
+    e2e-tests\ui.spec.ts:50:1 › UI-142 Share @public ───────────────────────────────────────────────
+    e2e-tests\ui.spec.ts:67:1 › UI-143 Download MARCXML @public ────────────────────────────────────
+    e2e-tests\ui.spec.ts:83:1 › UI-144 Request to borrow meminta login @public ─────────────────────
+    e2e-tests\ui.spec.ts:88:1 › UI-146 Register kiosk @public ──────────────────────────────────────

@@ -1,0 +1,800 @@
+[
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "ALıMS APU Library Management System",
+    "URL relatif": "/admin",
+    "Heading atau penanda dari pemetaan": "Library overview / My shortcuts / Service priorities / Collection overview / Service shortcuts"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Public catalog",
+    "URL relatif": "/catalog",
+    "Heading atau penanda dari pemetaan": "Catalog / Collections found: 22"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "System settings",
+    "URL relatif": "/staff/system-settings",
+    "Heading atau penanda dari pemetaan": "System settings / Service configuration / Database backup / Change history"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Digital log retention",
+    "URL relatif": "/staff/digital-retention",
+    "Heading atau penanda dari pemetaan": "Digital log retention / Retention history"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Reading stations",
+    "URL relatif": "/staff/reading/stations",
+    "Heading atau penanda dari pemetaan": "Reading stations"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Visitor service settings",
+    "URL relatif": "/staff/reading/settings",
+    "Heading atau penanda dari pemetaan": "Visitor service settings"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Membership plans",
+    "URL relatif": "/staff/membership-plans",
+    "Heading atau penanda dari pemetaan": "Membership plans"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Service settings",
+    "URL relatif": "/staff/service-settings",
+    "Heading atau penanda dari pemetaan": "Service settings / Approval rules by service / Service & approval / Requirements by purpose / Document details"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Custom fields",
+    "URL relatif": "/staff/custom-fields",
+    "Heading atau penanda dari pemetaan": "Custom fields"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Shortcut settings",
+    "URL relatif": "/staff/shortcuts",
+    "Heading atau penanda dari pemetaan": "Shortcut settings"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Loan rules & service calendar",
+    "URL relatif": "/staff/loan-policies",
+    "Heading atau penanda dari pemetaan": "Loan rules & service calendar / Borrowing rules by member type / External / View service calendar / External"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Information pages",
+    "URL relatif": "/admin/content-pages",
+    "Heading atau penanda dari pemetaan": "Information pages / Columns"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Draft loan rules",
+    "URL relatif": "/admin/policy-versions",
+    "Heading atau penanda dari pemetaan": "Draft loan rules / Columns"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "User accounts",
+    "URL relatif": "/admin/users",
+    "Heading atau penanda dari pemetaan": "User accounts / Filters / Columns"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Add field",
+    "URL relatif": "/staff/custom-fields/create",
+    "Heading atau penanda dari pemetaan": "Add field"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "SSO staff accounts",
+    "URL relatif": "/staff/users",
+    "Heading atau penanda dari pemetaan": "SSO staff accounts"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Lost and damaged items",
+    "URL relatif": "/staff/incidents",
+    "Heading atau penanda dari pemetaan": "Lost and damaged items"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Visitor sessions",
+    "URL relatif": "/staff/visitor-sessions",
+    "Heading atau penanda dari pemetaan": "Visitor sessions / Session overview / New visitor session / Session records"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Digital loans",
+    "URL relatif": "/staff/digital-loans",
+    "Heading atau penanda dari pemetaan": "Digital loans / Loan overview / Loan records"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Finance approvals",
+    "URL relatif": "/staff/finance-approvals",
+    "Heading atau penanda dari pemetaan": "Finance approvals / Charge review"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Loans & Returns",
+    "URL relatif": "/staff/circulation",
+    "Heading atau penanda dari pemetaan": "Loans & Returns / Select member / Scan books / Export loan report / Loans & borrowing history"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Quick return",
+    "URL relatif": "/staff/quick-return",
+    "Heading atau penanda dari pemetaan": "Quick return"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Book Requests",
+    "URL relatif": "/staff/reservations",
+    "Heading atau penanda dari pemetaan": "Book Requests"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Visitor register",
+    "URL relatif": "/staff/activity/visits",
+    "Heading atau penanda dari pemetaan": "Visitor register / Quick new entry / Recorded entries 326"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Catalog records",
+    "URL relatif": "/admin/bibliographies",
+    "Heading atau penanda dari pemetaan": "Catalog records / Filters / Columns"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Copies",
+    "URL relatif": "/admin/items",
+    "Heading atau penanda dari pemetaan": "Copies / Selecting copies for printing / Filters / Columns / Dasar Farmakologi Terapi Volume 1 · #5"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Additional collection data",
+    "URL relatif": "/staff/extra/bibliography",
+    "Heading atau penanda dari pemetaan": "Additional information · Bibliography / Record category / Data tools"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Collection acquisitions",
+    "URL relatif": "/staff/activity/acquisitions",
+    "Heading atau penanda dari pemetaan": "Collection acquisitions / Record collection receipt / Recorded entries 0"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Digital files",
+    "URL relatif": "/admin/digital-assets",
+    "Heading atau penanda dari pemetaan": "Digital files / Columns"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Serial publications",
+    "URL relatif": "/staff/serials",
+    "Heading atau penanda dari pemetaan": "Serial publications / Subscriptions"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Catalog card queue",
+    "URL relatif": "/print/catalog_cards?queue=1",
+    "Heading atau penanda dari pemetaan": "Catalogue cards / Print queue / Saved print settings"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Collection label queue",
+    "URL relatif": "/print/labels?queue=1",
+    "Heading atau penanda dari pemetaan": "Collection labels / Print queue / Saved print settings"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Item barcode queue",
+    "URL relatif": "/print/items?queue=1",
+    "Heading atau penanda dari pemetaan": "Item barcodes / Print queue / Saved print settings"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Barcode generator",
+    "URL relatif": "/print/barcodes",
+    "Heading atau penanda dari pemetaan": "Barcode generator / Browse print sources / Saved print settings"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Comment moderation",
+    "URL relatif": "/staff/comments",
+    "Heading atau penanda dari pemetaan": "Comment moderation / [DUMMY] Pelaporan Kinerja Layanan Perpustakaan / [DUMMY] Strategi Literasi Informasi Mahasiswa / [DEMO UAT] Research Methods"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Stocktake",
+    "URL relatif": "/staff/stocktakes",
+    "Heading atau penanda dari pemetaan": "Stocktake / Inventory sessions"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Digital providers",
+    "URL relatif": "/staff/digital-providers",
+    "Heading atau penanda dari pemetaan": "Digital providers"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Digital licenses & rules",
+    "URL relatif": "/staff/digital-agreements",
+    "Heading atau penanda dari pemetaan": "Digital licenses & rules / New proposal"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Catalog exchange",
+    "URL relatif": "/staff/catalog-exchange",
+    "Heading atau penanda dari pemetaan": "Catalog exchange / Catalog servers 4 / Recent publications"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Create Catalog records",
+    "URL relatif": "/admin/bibliographies/create",
+    "Heading atau penanda dari pemetaan": "New catalog records / Session expired / 1. Bibliographic identity / 2. Material and media / 3. Publication and physical description"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Catalog master maintenance",
+    "URL relatif": "/staff/catalog-quality",
+    "Heading atau penanda dari pemetaan": "Catalog master maintenance / Source master mappings"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Catalog media",
+    "URL relatif": "/staff/catalog-media",
+    "Heading atau penanda dari pemetaan": "Catalog media / Unlinked files / Files set aside"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "MARC import",
+    "URL relatif": "/staff/marc",
+    "Heading atau penanda dari pemetaan": "MARC import / Import history / Bulk MARC export"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Create draft",
+    "URL relatif": "/staff/stocktakes/create",
+    "Heading atau penanda dari pemetaan": "Create draft / Session details / Inventory scope"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Excel import / export · Bibliography",
+    "URL relatif": "/staff/extra/bibliography/workbook",
+    "Heading atau penanda dari pemetaan": "Excel import / export · Bibliography / 1 Prepare the workbook / 2 Upload and preview"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Custom fields · Copies",
+    "URL relatif": "/staff/extra/item",
+    "Heading atau penanda dari pemetaan": "Additional information · Copies / Record category / Data tools"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Excel import / export · Copies",
+    "URL relatif": "/staff/extra/item/workbook",
+    "Heading atau penanda dari pemetaan": "Excel import / export · Copies / 1 Prepare the workbook / 2 Upload and preview"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Publication frequencies",
+    "URL relatif": "/staff/serials/frequencies",
+    "Heading atau penanda dari pemetaan": "Publication frequencies / Daily / Irregular / Monthly / Quarterly"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "New subscription",
+    "URL relatif": "/staff/serials/create",
+    "Heading atau penanda dari pemetaan": "New subscription"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Members",
+    "URL relatif": "/admin/members",
+    "Heading atau penanda dari pemetaan": "Members / Filters / Columns"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Member numbering",
+    "URL relatif": "/staff/member-numbering",
+    "Heading atau penanda dari pemetaan": "Member numbering"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "External membership",
+    "URL relatif": "/staff/external-memberships",
+    "Heading atau penanda dari pemetaan": "External membership"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Library clearance",
+    "URL relatif": "/staff/clearances",
+    "Heading atau penanda dari pemetaan": "Library clearance / Clearance requests"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Sync APU members",
+    "URL relatif": "/staff/member-sync",
+    "Heading atau penanda dari pemetaan": "Sync APU members"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Additional member data",
+    "URL relatif": "/staff/extra/member",
+    "Heading atau penanda dari pemetaan": "Additional information · Members / Record category / Data tools"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Member card queue",
+    "URL relatif": "/print/members?queue=1",
+    "Heading atau penanda dari pemetaan": "Member cards / Print queue / Saved print settings"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Excel import / export · Members",
+    "URL relatif": "/staff/extra/member/workbook",
+    "Heading atau penanda dari pemetaan": "Excel import / export · Members / 1 Prepare the workbook / 2 Upload and preview"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Activity audit",
+    "URL relatif": "/staff/audit",
+    "Heading atau penanda dari pemetaan": "Activity audit"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Visitor access activity",
+    "URL relatif": "/staff/reading/events",
+    "Heading atau penanda dari pemetaan": "Visitor access activity"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Digital activity",
+    "URL relatif": "/staff/digital-activity",
+    "Heading atau penanda dari pemetaan": "Digital activity"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Loan history checks",
+    "URL relatif": "/staff/loan-integrity",
+    "Heading atau penanda dari pemetaan": "Loan history checks"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Library reports",
+    "URL relatif": "/staff/reports",
+    "Heading atau penanda dari pemetaan": "Loans & Returns / Copies checked out / Copies returned / Renewal events"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Data quality",
+    "URL relatif": "/staff/data-quality",
+    "Heading atau penanda dari pemetaan": "Data quality / Incomplete catalogue details / Barcode formatting / Copies with missing references"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Data migration",
+    "URL relatif": "/staff/migration",
+    "Heading atau penanda dari pemetaan": "Data migration / 1. Prepare your data / 2. Upload and validate / 3. Review and confirm"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Excel imports",
+    "URL relatif": "/staff/excel-import",
+    "Heading atau penanda dari pemetaan": "Excel imports / Templates / Copy template by book / Your import history"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Data import & export",
+    "URL relatif": "/staff/data",
+    "Heading atau penanda dari pemetaan": "Data import & export / CSV datasets / Import history"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Serial report",
+    "URL relatif": "/staff/serials/report",
+    "Heading atau penanda dari pemetaan": "Serial report"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Visitor sessions",
+    "URL relatif": "/staff/reports/services?type=guest_sessions",
+    "Heading atau penanda dari pemetaan": "Visitor sessions"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Reading station sessions",
+    "URL relatif": "/staff/reports/services?type=station_usage",
+    "Heading atau penanda dari pemetaan": "Reading station sessions"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Digital loan history",
+    "URL relatif": "/staff/reports/services?type=digital_loans",
+    "Heading atau penanda dari pemetaan": "Digital loan history"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Due date warning",
+    "URL relatif": "/staff/reports/services?type=due",
+    "Heading atau penanda dari pemetaan": "Due date warning"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Active loans",
+    "URL relatif": "/staff/reports/services?type=loans",
+    "Heading atau penanda dari pemetaan": "Active loans"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Loan history",
+    "URL relatif": "/staff/reports/services?type=history",
+    "Heading atau penanda dari pemetaan": "Loan history"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Overdue loans",
+    "URL relatif": "/staff/reports/services?type=overdue",
+    "Heading atau penanda dari pemetaan": "Overdue loans"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Book requests",
+    "URL relatif": "/staff/reports/services?type=reservations",
+    "Heading atau penanda dari pemetaan": "Book requests"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Monthly item usage",
+    "URL relatif": "/staff/reports/services?type=usage",
+    "Heading atau penanda dari pemetaan": "Monthly item usage"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Classification",
+    "URL relatif": "/staff/reports/services?type=classification",
+    "Heading atau penanda dari pemetaan": "Classification"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Staff activity",
+    "URL relatif": "/staff/reports/services?type=staff",
+    "Heading atau penanda dari pemetaan": "Staff activity"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Charge transactions",
+    "URL relatif": "/staff/reports/services?type=fines",
+    "Heading atau penanda dari pemetaan": "Charge transactions"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Member balances",
+    "URL relatif": "/staff/reports/services?type=balances",
+    "Heading atau penanda dari pemetaan": "Member balances"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Daily / monthly charge movements",
+    "URL relatif": "/staff/reports/services?type=finance_summary",
+    "Heading atau penanda dari pemetaan": "Daily / monthly charge movements"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Membership fee movements",
+    "URL relatif": "/staff/reports/services?type=membership_fees",
+    "Heading atau penanda dari pemetaan": "Membership fee movements"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Refundable deposit movements",
+    "URL relatif": "/staff/reports/services?type=membership_deposits",
+    "Heading atau penanda dari pemetaan": "Refundable deposit movements"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Collection recapitulation",
+    "URL relatif": "/staff/reports/services?type=recap",
+    "Heading atau penanda dari pemetaan": "Collection recapitulation"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Title list",
+    "URL relatif": "/staff/reports/services?type=titles",
+    "Heading atau penanda dari pemetaan": "Title list"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Copy list",
+    "URL relatif": "/staff/reports/services?type=copies",
+    "Heading atau penanda dari pemetaan": "Copy list"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Member directory",
+    "URL relatif": "/staff/reports/services?type=member_list",
+    "Heading atau penanda dari pemetaan": "Member directory"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Daily visits by affiliation",
+    "URL relatif": "/staff/reports/services?type=visit_daily",
+    "Heading atau penanda dari pemetaan": "Daily visits by affiliation"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Visit details",
+    "URL relatif": "/staff/reports/services?type=visit_detail",
+    "Heading atau penanda dari pemetaan": "Visit details"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Daily visits by group",
+    "URL relatif": "/staff/reports/services?type=visit_summary",
+    "Heading atau penanda dari pemetaan": "Daily visits by group"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "File downloads",
+    "URL relatif": "/staff/reports/services?type=downloads",
+    "Heading atau penanda dari pemetaan": "File downloads"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Carrier types",
+    "URL relatif": "/admin/carrier-types",
+    "Heading atau penanda dari pemetaan": "Carrier types / Columns"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Catalog labels",
+    "URL relatif": "/admin/catalog-labels",
+    "Heading atau penanda dari pemetaan": "Catalog labels / Columns"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Collection types",
+    "URL relatif": "/admin/collection-types",
+    "Heading atau penanda dari pemetaan": "Collection types"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Content types",
+    "URL relatif": "/admin/content-types",
+    "Heading atau penanda dari pemetaan": "Content types"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Contributors",
+    "URL relatif": "/admin/contributors",
+    "Heading atau penanda dari pemetaan": "Contributors"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Document languages",
+    "URL relatif": "/admin/document-languages",
+    "Heading atau penanda dari pemetaan": "Document languages"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Item code patterns",
+    "URL relatif": "/admin/item-code-patterns",
+    "Heading atau penanda dari pemetaan": "Item code patterns"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Item statuses",
+    "URL relatif": "/admin/item-statuses",
+    "Heading atau penanda dari pemetaan": "Item statuses"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Locations",
+    "URL relatif": "/admin/locations",
+    "Heading atau penanda dari pemetaan": "Locations"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Material types",
+    "URL relatif": "/admin/material-types",
+    "Heading atau penanda dari pemetaan": "Material types"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Media types",
+    "URL relatif": "/admin/media-types",
+    "Heading atau penanda dari pemetaan": "Media types"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Member types",
+    "URL relatif": "/admin/member-types",
+    "Heading atau penanda dari pemetaan": "Member types"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Publication places",
+    "URL relatif": "/admin/publication-places",
+    "Heading atau penanda dari pemetaan": "Publication places"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Publishers",
+    "URL relatif": "/admin/publishers",
+    "Heading atau penanda dari pemetaan": "Publishers"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Subjects",
+    "URL relatif": "/admin/subjects",
+    "Heading atau penanda dari pemetaan": "Subjects"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Suppliers",
+    "URL relatif": "/admin/suppliers",
+    "Heading atau penanda dari pemetaan": "Suppliers"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Active loans 2 View list →",
+    "URL relatif": "/staff/circulation?status=active",
+    "Heading atau penanda dari pemetaan": "Loans & Returns"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Overdue loans 0 View list →",
+    "URL relatif": "/staff/circulation?status=overdue",
+    "Heading atau penanda dari pemetaan": "Loans & Returns"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Waiting for a copy 0 View list →",
+    "URL relatif": "/staff/reservations?status=queued",
+    "Heading atau penanda dari pemetaan": "Book Requests"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Awaiting preparation 0 View list →",
+    "URL relatif": "/staff/reservations?status=allocated",
+    "Heading atau penanda dari pemetaan": "Book Requests"
+  },
+  {
+    "Role eksplorasi": "Admin",
+    "Menu": "Ready for collection 0 View list →",
+    "URL relatif": "/staff/reservations?status=ready",
+    "Heading atau penanda dari pemetaan": "Book Requests"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Overview",
+    "URL relatif": "/member#overview",
+    "Heading atau penanda dari pemetaan": "Overview"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Profile & membership",
+    "URL relatif": "/member#profile",
+    "Heading atau penanda dari pemetaan": "Profile & membership"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Loans & history",
+    "URL relatif": "/member/history",
+    "Heading atau penanda dari pemetaan": "Loans & history"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Book Requests",
+    "URL relatif": "/member/reservations",
+    "Heading atau penanda dari pemetaan": "Book Requests"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Charges",
+    "URL relatif": "/member#charges",
+    "Heading atau penanda dari pemetaan": "Charges"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Receipts",
+    "URL relatif": "/member#receipts",
+    "Heading atau penanda dari pemetaan": "Receipts"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Library clearance",
+    "URL relatif": "/member/clearances",
+    "Heading atau penanda dari pemetaan": "Library clearance"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Digital loans",
+    "URL relatif": "/member/digital-loans",
+    "Heading atau penanda dari pemetaan": "Digital loans"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Membership & fees",
+    "URL relatif": "/member/account",
+    "Heading atau penanda dari pemetaan": "Membership & fees"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Saved collections",
+    "URL relatif": "/member/lists/bookmark",
+    "Heading atau penanda dari pemetaan": "Saved collections"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Reading List",
+    "URL relatif": "/member/lists/basket",
+    "Heading atau penanda dari pemetaan": "Reading List"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Notifications",
+    "URL relatif": "/member/notifications",
+    "Heading atau penanda dari pemetaan": "Notifications"
+  },
+  {
+    "Role eksplorasi": "Member",
+    "Menu": "Print",
+    "URL relatif": "/print/members?ids=10",
+    "Heading atau penanda dari pemetaan": "Print"
+  },
+  {
+    "Role eksplorasi": "Publik",
+    "Menu": "Library",
+    "URL relatif": "/",
+    "Heading atau penanda dari pemetaan": "Library"
+  },
+  {
+    "Role eksplorasi": "Publik",
+    "Menu": "Catalog",
+    "URL relatif": "/catalog",
+    "Heading atau penanda dari pemetaan": "Catalog"
+  },
+  {
+    "Role eksplorasi": "Publik",
+    "Menu": "Search guide",
+    "URL relatif": "/information/help",
+    "Heading atau penanda dari pemetaan": "Search guide"
+  },
+  {
+    "Role eksplorasi": "Publik",
+    "Menu": "Library Information",
+    "URL relatif": "/information/library",
+    "Heading atau penanda dari pemetaan": "Library Information"
+  },
+  {
+    "Role eksplorasi": "Publik",
+    "Menu": "Visitor type",
+    "URL relatif": "/visitor-register",
+    "Heading atau penanda dari pemetaan": "Visitor type"
+  },
+  {
+    "Role eksplorasi": "Publik",
+    "Menu": "Library Member Login",
+    "URL relatif": "/member/login",
+    "Heading atau penanda dari pemetaan": "Library Member Login"
+  },
+  {
+    "Role eksplorasi": "Publik",
+    "Menu": "Librarian access",
+    "URL relatif": "/admin/login",
+    "Heading atau penanda dari pemetaan": "Librarian access"
+  },
+  {
+    "Role eksplorasi": "Publik",
+    "Menu": "[DEMO VIEWER] Academic reading",
+    "URL relatif": "/catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8",
+    "Heading atau penanda dari pemetaan": "[DEMO VIEWER] Academic reading"
+  }
+]
