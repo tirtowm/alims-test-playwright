@@ -50,8 +50,9 @@ jobs:
             throw 'Isi secrets ALIMS_QA_ENV dan ALIMS_QA_FIXTURES untuk suite lengkap.'
           }
           $null = $env:QA_FIXTURES | ConvertFrom-Json -ErrorAction Stop
-          Set-Content -LiteralPath .env -Value $env:QA_ENV -Encoding utf8NoBOM
-          Set-Content -LiteralPath fixtures.local.json -Value $env:QA_FIXTURES -Encoding utf8NoBOM
+          $utf8 = [Text.UTF8Encoding]::new($false)
+          [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE '.env'), $env:QA_ENV, $utf8)
+          [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE 'fixtures.local.json'), $env:QA_FIXTURES, $utf8)
 
       - name: Jalankan spec yang dipilih
         env:
