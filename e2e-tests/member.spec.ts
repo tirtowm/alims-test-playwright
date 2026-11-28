@@ -144,7 +144,7 @@ test('AL-021 UI-154 UI-155 Kartu member dan print @P1', async ({ session }) => {
   const f = fixture('AL-021'),
     p = await session('Member');
   await p.goto('/member');
-  const print = p.getByRole('link', { name: 'Print', exact: true });
+  const print = p.getByRole('link', { name: 'Print member card', exact: true });
   const href = await print.getAttribute('href');
   expect(href).toBeTruthy();
   await p.goto(href!);

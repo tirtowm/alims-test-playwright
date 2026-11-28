@@ -14,6 +14,9 @@ test('AL-002 UI-147 UI-153 Login dan logout member @P0', async ({ page }) => {
   await expect(page.locator('main')).toContainText(
     process.env.MEMBER_EMAIL || process.env.MEMBER_USER!,
   );
+  await button(page, 'Account menu').click();
+  await expect(button(page, 'Sign out')).toBeVisible();
+  await test.info().attach('menu-logout', { body: await page.screenshot(), contentType: 'image/png' });
   await button(page, 'Sign out').click();
   await page.goto('/member/history');
   await expect(page).toHaveURL(/\/member\/login/);
@@ -24,7 +27,8 @@ test('AL-003 Member dibatasi pada admin @P0', async ({ session }) => {
   expect(r?.status()).toBe(403);
   await expect(p.getByText('Access is restricted')).toBeVisible();
   await p.goto('/member');
-  await expect(p.getByText('Member portal', { exact: true })).toBeVisible();
+  await expect(p).toHaveURL(u => u.pathname === '/member');
+  await expect(p.getByText('Member area', { exact: true })).toBeVisible();
 });
 for (const query of [title, 'Aditya Nugroho', isbn, barcode]) {
   test('AL-006 UI-137 Cari ' + query + ' @P0', async ({ page }) => {

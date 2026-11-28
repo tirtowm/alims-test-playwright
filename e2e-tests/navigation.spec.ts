@@ -89,7 +89,9 @@ for (const [index, route] of routes.entries()) {
         const candidate = page.locator(
           'a[href="' + href + '"],a[href="' + target + '"]',
         );
-        if (!(await candidate.filter({ visible: true }).count())) {
+        if (role === 'Member' && path === '/member#profile') {
+          await page.getByRole('button', { name: 'Account menu', exact: true }).click();
+        } else if (!(await candidate.filter({ visible: true }).count())) {
           const group = candidate
             .first()
             .locator(
@@ -113,6 +115,8 @@ for (const [index, route] of routes.entries()) {
           link,
           'Tautan harus dapat dijangkau pengguna',
         ).toBeVisible();
+        if (role === 'Member' && path === '/member#profile')
+          await info.attach('menu-profil', { body: await page.screenshot(), contentType: 'image/png' });
         const opensTab = (await link.getAttribute('target')) === '_blank';
         if (opensTab) {
           const next = page.waitForEvent('popup');
