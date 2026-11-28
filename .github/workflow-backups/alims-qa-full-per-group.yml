@@ -1,0 +1,77 @@
+name: ALiMS QA Full per Group
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: alims-qa-full
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: [self-hosted, Windows, X64, alims-dev]
+    steps:
+      - name: Ambil kode proyek
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Pasang dependensi
+        uses: ./.github/actions/qa-dependencies
+
+      - name: Periksa TypeScript
+        run: npm.cmd run check
+
+      - name: Pasang Chromium
+        run: npx.cmd playwright install chromium
+
+      - name: Siapkan konfigurasi tenant QA
+        env:
+          QA_ENV: ${{ secrets.ALIMS_QA_ENV }}
+          QA_FIXTURES: ${{ secrets.ALIMS_QA_FIXTURES }}
+        run: |
+          if (!$env:QA_ENV -or !$env:QA_FIXTURES) {
+            throw 'Isi secrets ALIMS_QA_ENV dan ALIMS_QA_FIXTURES untuk suite lengkap.'
+          }
+          $null = $env:QA_FIXTURES | ConvertFrom-Json -ErrorAction Stop
+          $utf8 = [Text.UTF8Encoding]::new($false)
+          [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE '.env'), $env:QA_ENV, $utf8)
+          [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE 'fixtures.local.json'), $env:QA_FIXTURES, $utf8)
+
+      - name: Jalankan dan laporkan setiap spec secara berurutan
+        id: groups
+        uses: actions/github-script@v7
+        with:
+          script: await require('./scripts/run-spec-groups.cjs')({ github, context, core, exec })
+
+      - name: Gabungkan laporan HTML
+        if: ${{ !cancelled() && steps.groups.outputs.blobs != '' }}
+        env:
+          BLOB_DIR: ${{ steps.groups.outputs.blobs }}
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/alims-groups
+          PLAYWRIGHT_HTML_OPEN: never
+        run: npx.cmd playwright merge-reports --reporter=html "$env:BLOB_DIR"
+
+      - name: Simpan laporan HTML gabungan
+        if: ${{ !cancelled() && steps.groups.outputs.blobs != '' && hashFiles('playwright-report/alims-groups/index.html') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: alims-full-per-group-${{ github.run_id }}-${{ github.run_attempt }}
+          path: playwright-report/alims-groups/
+          if-no-files-found: error
+
+      - name: Bersihkan konfigurasi QA
+        if: always()
+        run: |
+          foreach ($file in '.env', 'fixtures.local.json') {
+            if (Test-Path -LiteralPath $file) {
+              Remove-Item -LiteralPath $file -Force -ErrorAction Stop
+            }
+          }

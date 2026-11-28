@@ -33,7 +33,7 @@ async function evidence({ github, context, result, key, run }) {
   return lines;
 }
 
-module.exports = async function reportIssues({ github, context, closePassed = false, reportFile = process.env.ALIMS_JSON_REPORT }) {
+module.exports = async function reportIssues({ github, context, closePassed = false, retest = false, reportFile = process.env.ALIMS_JSON_REPORT }) {
   const report = JSON.parse(fs.readFileSync(reportFile, 'utf8'));
   const outcomes = [];
   function visit(suite, parents) {
@@ -70,9 +70,9 @@ module.exports = async function reportIssues({ github, context, closePassed = fa
       continue;
     }
     const actual = test.results.at(-1)?.status || 'unknown';
-    const body = [marker, '**Skenario** ' + title, '**Lokasi** `' + spec.file + ':' + spec.line + '`',
+    const body = [marker, ...(retest ? ['**Hasil uji ulang**'] : []), '**Skenario** ' + title, '**Lokasi** `' + spec.file + ':' + spec.line + '`',
       '**Status Playwright** aktual `' + actual + '`, ekspektasi `' + test.expectedStatus + '`',
-      '**Commit** `' + context.sha + '`', ...await evidence({ github, context, result: test.results.at(-1), key: marker, run }),
+      '**Commit** `' + context.sha + '`', ...await evidence({ github, context, result: test.results.at(-1), key: retest ? marker + '-retest' : marker, run }),
       '[Buka run GitHub Actions](' + run + ')'].join('\n\n');
     if (existing) {
       await github.rest.issues.createComment({ ...target, issue_number: existing.number, body });
