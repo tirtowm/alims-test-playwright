@@ -5,7 +5,15 @@ export async function memberDesk(p: Page, number: string) {
   if(new URL(p.url()).pathname.endsWith('/login')){await login(p,'Admin');await p.goto('/staff/circulation');}
   await input(p, 'member_number').fill(number);
   await button(p, 'Find member').click();
-  await expect(input(p, 'barcodes')).toBeVisible();
+  const barcodes = input(p, 'barcodes');
+  await expect.poll(async () => {
+    const path = new URL(p.url()).pathname;
+    return path.endsWith('/login') || await barcodes.isVisible();
+  }, { message: 'Find member: menunggu formulir barcode atau pengalihan ke login' }).toBe(true);
+  const path = new URL(p.url()).pathname;
+  if (path.endsWith('/login')) {
+    throw new Error('Find member untuk ' + number + ' dialihkan ke ' + path + ' sebelum formulir barcode tampil.');
+  }
 }
 export async function checkout(p: Page, number: string, barcode: string) {
   await memberDesk(p, number);

@@ -67,6 +67,20 @@ test('AL-042 Aturan kuota dan tanggal jatuh tempo @write @P0', async ({session})
   let borrowed=false;
   try {
     await publish(target);
+    const published = version(staff, target);
+    await published.getByRole('button', { name: 'View service calendar' }).click();
+    const calendar = published.getByRole('dialog');
+    const calendarValue = (name: string) =>
+      calendar.getByText(name, { exact: true }).locator('xpath=following-sibling::dd[1]');
+    const daysText = await calendarValue('Weekly closed days').innerText();
+    const datesText = await calendarValue('Additional closed dates').innerText();
+    const closedDays = daysText === 'None' ? [] : daysText.split(/,\s*/);
+    const closedDates = datesText === 'None' ? [] : datesText.split(/[,\s]+/);
+    const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    expect(closedDays.every(day => weekdays.includes(day)) && new Set(closedDays).size < 7,
+      'Weekly closed days: ' + daysText).toBe(true);
+    expect(closedDates.every(date => /^\d{4}-\d{2}-\d{2}$/.test(date)),
+      'Additional closed dates: ' + datesText).toBe(true);
     await memberDesk(staff,memberNumber);
     await input(staff,'barcodes').fill(barcode);
     await button(staff,'Review checkout').click();
@@ -74,8 +88,17 @@ test('AL-042 Aturan kuota dan tanggal jatuh tempo @write @P0', async ({session})
     await expect(book).toBeVisible({timeout:10000});
     const due=(await book.getByRole('cell').last().innerText()).split('\n')[0].trim();
     await expect(book).toContainText(barcode);
-    const expected=new Date(Date.now()+7*86400000);
-    expect(due).toBe(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',day:'2-digit',month:'short',year:'numeric'}).format(expected));
+    const loanDate = (await book.getByRole('cell').first().innerText()).trim();
+    const expected = new Date(loanDate + ' 12:00:00 GMT');
+    expect(Number.isFinite(expected.getTime()), 'Tanggal pinjam: ' + loanDate).toBe(true);
+    expected.setUTCDate(expected.getUTCDate() + 7);
+    while (closedDays.includes(weekdays[expected.getUTCDay()]) ||
+           closedDates.includes(expected.toISOString().slice(0, 10))) {
+      expected.setUTCDate(expected.getUTCDate() + 1);
+    }
+    expect(due).toBe(new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'UTC', day: '2-digit', month: 'short', year: 'numeric',
+    }).format(expected));
     await button(staff,'Confirm checkout').click();
     const rejection=staff.getByText('Please review the following',{exact:true});
     const receipt=staff.getByRole('heading',{name:/transaction receipt/i});
