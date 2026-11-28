@@ -1,0 +1,279 @@
+name: ALiMS QA - Satu Skenario
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: Pilih satu skenario Playwright
+        type: choice
+        required: true
+        options:
+          - 'AL-001 UI-148 Login admin @P0'
+          - 'AL-002 UI-147 UI-153 Login dan logout member @P0'
+          - 'AL-003 Member dibatasi pada admin @P0'
+          - 'AL-004 UI-001 Admin /admin @navigation @P0'
+          - 'AL-004 UI-002 Admin /catalog @navigation @P0'
+          - 'AL-004 UI-003 Admin /staff/system-settings @navigation @P0'
+          - 'AL-004 UI-004 Admin /staff/digital-retention @navigation @P0'
+          - 'AL-004 UI-005 Admin /staff/reading/stations @navigation @P0'
+          - 'AL-004 UI-006 Admin /staff/reading/settings @navigation @P0'
+          - 'AL-004 UI-007 Admin /staff/membership-plans @navigation @P0'
+          - 'AL-004 UI-008 Admin /staff/service-settings @navigation @P0'
+          - 'AL-004 UI-009 Admin /staff/custom-fields @navigation @P0'
+          - 'AL-004 UI-010 Admin /staff/shortcuts @navigation @P0'
+          - 'AL-004 UI-011 Admin /staff/loan-policies @navigation @P0'
+          - 'AL-004 UI-012 Admin /admin/content-pages @navigation @P0'
+          - 'AL-004 UI-013 Admin /admin/policy-versions @navigation @P0'
+          - 'AL-004 UI-014 Admin /admin/users @navigation @P0'
+          - 'AL-004 UI-015 Admin /staff/custom-fields/create @navigation @P0'
+          - 'AL-004 UI-016 Admin /staff/users @navigation @P0'
+          - 'AL-004 UI-017 Admin /staff/incidents @navigation @P0'
+          - 'AL-004 UI-018 Admin /staff/visitor-sessions @navigation @P0'
+          - 'AL-004 UI-019 Admin /staff/digital-loans @navigation @P0'
+          - 'AL-004 UI-020 Admin /staff/finance-approvals @navigation @P0'
+          - 'AL-004 UI-021 Admin /staff/circulation @navigation @P0'
+          - 'AL-004 UI-022 Admin /staff/quick-return @navigation @P0'
+          - 'AL-004 UI-023 Admin /staff/reservations @navigation @P0'
+          - 'AL-004 UI-024 Admin /staff/activity/visits @navigation @P0'
+          - 'AL-004 UI-025 Admin /admin/bibliographies @navigation @P0'
+          - 'AL-004 UI-026 Admin /admin/items @navigation @P0'
+          - 'AL-004 UI-027 Admin /staff/extra/bibliography @navigation @P0'
+          - 'AL-004 UI-028 Admin /staff/activity/acquisitions @navigation @P0'
+          - 'AL-004 UI-029 Admin /admin/digital-assets @navigation @P0'
+          - 'AL-004 UI-030 Admin /staff/serials @navigation @P0'
+          - 'AL-004 UI-031 Admin /print/catalog_cards?queue=1 @navigation @P0'
+          - 'AL-004 UI-032 Admin /print/labels?queue=1 @navigation @P0'
+          - 'AL-004 UI-033 Admin /print/items?queue=1 @navigation @P0'
+          - 'AL-004 UI-034 Admin /print/barcodes @navigation @P0'
+          - 'AL-004 UI-035 Admin /staff/comments @navigation @P0'
+          - 'AL-004 UI-036 Admin /staff/stocktakes @navigation @P0'
+          - 'AL-004 UI-037 Admin /staff/digital-providers @navigation @P0'
+          - 'AL-004 UI-038 Admin /staff/digital-agreements @navigation @P0'
+          - 'AL-004 UI-039 Admin /staff/catalog-exchange @navigation @P0'
+          - 'AL-004 UI-040 Admin /admin/bibliographies/create @navigation @P0'
+          - 'AL-004 UI-041 Admin /staff/catalog-quality @navigation @P0'
+          - 'AL-004 UI-042 Admin /staff/catalog-media @navigation @P0'
+          - 'AL-004 UI-043 Admin /staff/marc @navigation @P0'
+          - 'AL-004 UI-044 Admin /staff/stocktakes/create @navigation @P0'
+          - 'AL-004 UI-045 Admin /staff/extra/bibliography/workbook @navigation @P0'
+          - 'AL-004 UI-046 Admin /staff/extra/item @navigation @P0'
+          - 'AL-004 UI-047 Admin /staff/extra/item/workbook @navigation @P0'
+          - 'AL-004 UI-048 Admin /staff/serials/frequencies @navigation @P0'
+          - 'AL-004 UI-049 Admin /staff/serials/create @navigation @P0'
+          - 'AL-004 UI-050 Admin /admin/members @navigation @P0'
+          - 'AL-004 UI-051 Admin /staff/member-numbering @navigation @P0'
+          - 'AL-004 UI-052 Admin /staff/external-memberships @navigation @P0'
+          - 'AL-004 UI-053 Admin /staff/clearances @navigation @P0'
+          - 'AL-004 UI-054 Admin /staff/member-sync @navigation @P0'
+          - 'AL-004 UI-055 Admin /staff/extra/member @navigation @P0'
+          - 'AL-004 UI-056 Admin /print/members?queue=1 @navigation @P0'
+          - 'AL-004 UI-057 Admin /staff/extra/member/workbook @navigation @P0'
+          - 'AL-004 UI-058 Admin /staff/audit @navigation @P0'
+          - 'AL-004 UI-059 Admin /staff/reading/events @navigation @P0'
+          - 'AL-004 UI-060 Admin /staff/digital-activity @navigation @P0'
+          - 'AL-004 UI-061 Admin /staff/loan-integrity @navigation @P0'
+          - 'AL-004 UI-062 Admin /staff/reports @navigation @P0'
+          - 'AL-004 UI-063 Admin /staff/data-quality @navigation @P0'
+          - 'AL-004 UI-064 Admin /staff/migration @navigation @P0'
+          - 'AL-004 UI-065 Admin /staff/excel-import @navigation @P0'
+          - 'AL-004 UI-066 Admin /staff/data @navigation @P0'
+          - 'AL-004 UI-067 Admin /staff/serials/report @navigation @P0'
+          - 'AL-004 UI-068 Admin /staff/reports/services?type=guest_sessions @navigation @P0'
+          - 'AL-004 UI-069 Admin /staff/reports/services?type=station_usage @navigation @P0'
+          - 'AL-004 UI-070 Admin /staff/reports/services?type=digital_loans @navigation @P0'
+          - 'AL-004 UI-071 Admin /staff/reports/services?type=due @navigation @P0'
+          - 'AL-004 UI-072 Admin /staff/reports/services?type=loans @navigation @P0'
+          - 'AL-004 UI-073 Admin /staff/reports/services?type=history @navigation @P0'
+          - 'AL-004 UI-074 Admin /staff/reports/services?type=overdue @navigation @P0'
+          - 'AL-004 UI-075 Admin /staff/reports/services?type=reservations @navigation @P0'
+          - 'AL-004 UI-076 Admin /staff/reports/services?type=usage @navigation @P0'
+          - 'AL-004 UI-077 Admin /staff/reports/services?type=classification @navigation @P0'
+          - 'AL-004 UI-078 Admin /staff/reports/services?type=staff @navigation @P0'
+          - 'AL-004 UI-079 Admin /staff/reports/services?type=fines @navigation @P0'
+          - 'AL-004 UI-080 Admin /staff/reports/services?type=balances @navigation @P0'
+          - 'AL-004 UI-081 Admin /staff/reports/services?type=finance_summary @navigation @P0'
+          - 'AL-004 UI-082 Admin /staff/reports/services?type=membership_fees @navigation @P0'
+          - 'AL-004 UI-083 Admin /staff/reports/services?type=membership_deposits @navigation @P0'
+          - 'AL-004 UI-084 Admin /staff/reports/services?type=recap @navigation @P0'
+          - 'AL-004 UI-085 Admin /staff/reports/services?type=titles @navigation @P0'
+          - 'AL-004 UI-086 Admin /staff/reports/services?type=copies @navigation @P0'
+          - 'AL-004 UI-087 Admin /staff/reports/services?type=member_list @navigation @P0'
+          - 'AL-004 UI-088 Admin /staff/reports/services?type=visit_daily @navigation @P0'
+          - 'AL-004 UI-089 Admin /staff/reports/services?type=visit_detail @navigation @P0'
+          - 'AL-004 UI-090 Admin /staff/reports/services?type=visit_summary @navigation @P0'
+          - 'AL-004 UI-091 Admin /staff/reports/services?type=downloads @navigation @P0'
+          - 'AL-004 UI-092 Admin /admin/carrier-types @navigation @P0'
+          - 'AL-004 UI-093 Admin /admin/catalog-labels @navigation @P0'
+          - 'AL-004 UI-094 Admin /admin/collection-types @navigation @P0'
+          - 'AL-004 UI-095 Admin /admin/content-types @navigation @P0'
+          - 'AL-004 UI-096 Admin /admin/contributors @navigation @P0'
+          - 'AL-004 UI-097 Admin /admin/document-languages @navigation @P0'
+          - 'AL-004 UI-098 Admin /admin/item-code-patterns @navigation @P0'
+          - 'AL-004 UI-099 Admin /admin/item-statuses @navigation @P0'
+          - 'AL-004 UI-100 Admin /admin/locations @navigation @P0'
+          - 'AL-004 UI-101 Admin /admin/material-types @navigation @P0'
+          - 'AL-004 UI-102 Admin /admin/media-types @navigation @P0'
+          - 'AL-004 UI-103 Admin /admin/member-types @navigation @P0'
+          - 'AL-004 UI-104 Admin /admin/publication-places @navigation @P0'
+          - 'AL-004 UI-105 Admin /admin/publishers @navigation @P0'
+          - 'AL-004 UI-106 Admin /admin/subjects @navigation @P0'
+          - 'AL-004 UI-107 Admin /admin/suppliers @navigation @P0'
+          - 'AL-004 UI-108 Admin /staff/circulation?status=active @navigation @P0'
+          - 'AL-004 UI-109 Admin /staff/circulation?status=overdue @navigation @P0'
+          - 'AL-004 UI-110 Admin /staff/reservations?status=queued @navigation @P0'
+          - 'AL-004 UI-111 Admin /staff/reservations?status=allocated @navigation @P0'
+          - 'AL-004 UI-112 Admin /staff/reservations?status=ready @navigation @P0'
+          - 'AL-005 UI-113 Member /member#overview @navigation @P0'
+          - 'AL-005 UI-114 Member /member#profile @navigation @P0'
+          - 'AL-005 UI-115 Member /member/history @navigation @P0'
+          - 'AL-005 UI-116 Member /member/reservations @navigation @P0'
+          - 'AL-005 UI-117 Member /member#charges @navigation @P0'
+          - 'AL-005 UI-118 Member /member#receipts @navigation @P0'
+          - 'AL-005 UI-119 Member /member/clearances @navigation @P0'
+          - 'AL-005 UI-120 Member /member/digital-loans @navigation @P0'
+          - 'AL-005 UI-121 Member /member/account @navigation @P0'
+          - 'AL-005 UI-122 Member /member/lists/bookmark @navigation @P0'
+          - 'AL-005 UI-123 Member /member/lists/basket @navigation @P0'
+          - 'AL-005 UI-124 Member /member/notifications @navigation @P0'
+          - 'AL-005 UI-125 Member /print/members?ids=10 @navigation @P0'
+          - 'AL-006 UI-137 Cari 00301020260019 @P0'
+          - 'AL-006 UI-137 Cari 9780003000191 @P0'
+          - 'AL-006 UI-137 Cari Aditya Nugroho @P0'
+          - 'AL-006 UI-137 Cari [DUMMY] Strategi Literasi Informasi Mahasiswa @P0'
+          - 'AL-007 UI-139 Hasil kosong dan reset @P1'
+          - 'AL-008 Bookmark dan Reading List @write @P1'
+          - 'AL-009 Permintaan lintas peran @write @P0'
+          - 'AL-010 Reading List ditolak seluruhnya @write @P0'
+          - 'AL-011 Permintaan lintas peran @write @P1'
+          - 'AL-012 Sirkulasi eksemplar @write @P0'
+          - 'AL-013 UI-149 UI-150 Filter riwayat dan CSV @P0'
+          - 'AL-014 Batas tanggal WIB @P1'
+          - 'AL-015 UI-151 UI-152 Notifikasi transaksi @write @P1'
+          - 'AL-016 Tagihan kehilangan @write @P1'
+          - 'AL-017 Bebas pustaka dua member @write @P1'
+          - 'AL-018 Hak baca dan pinjam digital @P1'
+          - 'AL-019 Pinjaman lisensi tunggal @write @P1'
+          - 'AL-020 Sirkulasi eksemplar @write @P1'
+          - 'AL-021 UI-154 UI-155 Kartu member dan print @P1'
+          - 'AL-022 AL-041 UI-145 publik mencatat Guest @write @P1'
+          - 'AL-022 AL-041 UI-145 publik mencatat Member @write @P1'
+          - 'AL-023 Sirkulasi eksemplar @write @P1'
+          - 'AL-024 Master lokasi @write @P2'
+          - 'AL-025 Stocktake scan valid, ulang dan asing @write @P2'
+          - 'AL-026 Validasi workbook dan impor ulang @write @P2'
+          - 'AL-027 Antrean label dan barcode @write @P2'
+          - 'AL-028 Audit perubahan lokasi @write @P2'
+          - 'AL-029 Terima edisi serial @write @P2'
+          - 'AL-030 Catat pengadaan @write @P2'
+          - 'AL-031 Moderasi komentar @write @P2'
+          - 'AL-032 Pencatatan damaged @write @P0'
+          - 'AL-033 Pencatatan lost @write @P0'
+          - 'AL-034 Keputusan approval rusak/hilang @write @P0'
+          - 'AL-035 Pembayaran denda @write @P0'
+          - 'AL-036 Buat member @write @P0'
+          - 'AL-037 Buat dan terbitkan katalog @write @P0'
+          - 'AL-038 Buat dua copies dan tolak barcode ganda @write @P0'
+          - 'AL-039 Tambah digital file @write @P1'
+          - 'AL-040 Atur lisensi dan kapasitas @write @P1'
+          - 'AL-042 Aturan kuota dan tanggal jatuh tempo @write @P0'
+          - 'AL-043 staf mencatat Member @write @P1'
+          - 'AL-044 staf mencatat Guest @write @P1'
+          - 'Publik  Publik / @navigation @P0'
+          - 'Publik  Publik /admin/login @navigation @P0'
+          - 'Publik  Publik /catalog @navigation @P0'
+          - 'Publik  Publik /catalog/01M6FG0GYHQQ7YFB3QNEEKPCN8 @navigation @P0'
+          - 'Publik  Publik /information/help @navigation @P0'
+          - 'Publik  Publik /information/library @navigation @P0'
+          - 'Publik  Publik /member/login @navigation @P0'
+          - 'Publik  Publik /visitor-register @navigation @P0'
+          - 'UI-126 Home @public'
+          - 'UI-127 Catalog @public'
+          - 'UI-128 Library @public'
+          - 'UI-129 Help @public'
+          - 'UI-130 Member login @public'
+          - 'UI-131 Visitor register @public'
+          - 'UI-132 Librarian access @public'
+          - 'UI-133 Library catalog @public'
+          - 'UI-134 About the library @public'
+          - 'UI-135 Search guide @public'
+          - 'UI-136 Member area @public'
+          - 'UI-138 Browse all collections @public'
+          - 'UI-140 Back to catalog @public'
+          - 'UI-141 Cite @public'
+          - 'UI-142 Share @public'
+          - 'UI-143 Download MARCXML @public'
+          - 'UI-144 Request to borrow meminta login @public'
+          - 'UI-146 Register kiosk @public'
+          - 'UI-151 Member membuka bukti dari notifikasi @navigation @P1'
+
+run-name: 'QA ${{ inputs.scenario }}'
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: alims-qa-full
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: [self-hosted, Windows, X64, alims-dev]
+    steps:
+      - name: Ambil kode proyek
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Pasang dependensi
+        run: npm.cmd ci
+
+      - name: Periksa TypeScript
+        run: npm.cmd run check
+
+      - name: Pasang Chromium
+        run: npx.cmd playwright install chromium
+
+      - name: Siapkan konfigurasi tenant QA
+        env:
+          QA_ENV: ${{ secrets.ALIMS_QA_ENV }}
+          QA_FIXTURES: ${{ secrets.ALIMS_QA_FIXTURES }}
+        run: |
+          if (!$env:QA_ENV -or !$env:QA_FIXTURES) {
+            throw 'Isi secrets ALIMS_QA_ENV dan ALIMS_QA_FIXTURES untuk skenario terpilih.'
+          }
+          $null = $env:QA_FIXTURES | ConvertFrom-Json -ErrorAction Stop
+          $utf8 = [Text.UTF8Encoding]::new($false)
+          [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE '.env'), $env:QA_ENV, $utf8)
+          [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE 'fixtures.local.json'), $env:QA_FIXTURES, $utf8)
+
+      - name: Jalankan skenario terpilih
+        id: playwright
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/alims-${{ github.run_id }}-${{ github.run_attempt }}.json
+        run: |
+          $pattern = ' ' + [regex]::Escape($env:SCENARIO) + '$'
+          npx.cmd playwright test --grep "$pattern" --reporter=list,json
+
+      - name: Laporkan skenario gagal ke GitHub Issues
+        if: ${{ failure() && steps.playwright.outcome == 'failure' }}
+        uses: actions/github-script@v7
+        env:
+          ALIMS_JSON_REPORT: ${{ runner.temp }}/alims-${{ github.run_id }}-${{ github.run_attempt }}.json
+        with:
+          script: await require('./scripts/report-issues.cjs')({ github, context })
+
+      - name: Bersihkan konfigurasi QA dari workspace runner
+        if: always()
+        env:
+          ALIMS_JSON_REPORT: ${{ runner.temp }}/alims-${{ github.run_id }}-${{ github.run_attempt }}.json
+        run: |
+          foreach ($file in '.env', 'fixtures.local.json', $env:ALIMS_JSON_REPORT) {
+            if (Test-Path -LiteralPath $file) {
+              Remove-Item -LiteralPath $file -Force -ErrorAction Stop
+            }
+          }
