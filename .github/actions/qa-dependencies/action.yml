@@ -1,0 +1,35 @@
+name: Siapkan dependensi QA
+description: Pulihkan node_modules atau pasang dari lockfile
+runs:
+  using: composite
+  steps:
+    - name: Tentukan versi runtime
+      id: runtime
+      shell: powershell
+      run: |
+        $nodeVersion = node --version
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        $npmVersion = npm.cmd --version
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        "versions=$nodeVersion-npm-$npmVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+    - name: Pulihkan cache dependensi
+      id: cache
+      uses: actions/cache/restore@v4
+      continue-on-error: true
+      with:
+        path: node_modules
+        key: qa-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.runtime.outputs.versions }}-${{ hashFiles('package.json', 'package-lock.json') }}
+
+    - name: Pasang dependensi
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: powershell
+      run: npm.cmd ci
+
+    - name: Simpan cache dependensi
+      if: steps.cache.outputs.cache-hit != 'true'
+      continue-on-error: true
+      uses: actions/cache/save@v4
+      with:
+        path: node_modules
+        key: qa-modules-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.runtime.outputs.versions }}-${{ hashFiles('package.json', 'package-lock.json') }}

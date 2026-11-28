@@ -34,7 +34,7 @@ jobs:
           node-version: '24'
 
       - name: Pasang dependensi
-        run: npm.cmd ci
+        uses: ./.github/actions/qa-dependencies
 
       - name: Periksa TypeScript
         run: npm.cmd run check

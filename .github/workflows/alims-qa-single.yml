@@ -229,10 +229,7 @@ jobs:
           node-version: '24'
 
       - name: Pasang dependensi
-        run: npm.cmd ci
-
-      - name: Periksa TypeScript
-        run: npm.cmd run check
+        uses: ./.github/actions/qa-dependencies
 
       - name: Pasang Chromium
         run: npx.cmd playwright install chromium
