@@ -7,6 +7,12 @@ runs:
       id: runtime
       shell: powershell
       run: |
+        # Git for Windows tar invokes gzip by name when caching node_modules.
+        $gitRoot = Split-Path (git --exec-path) -Parent
+        $gitTools = (Resolve-Path (Join-Path $gitRoot '../../usr/bin')).Path
+        & (Join-Path $gitTools 'gzip.exe') --version
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        $gitTools | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
         $nodeVersion = node --version
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         $npmVersion = npm.cmd --version
