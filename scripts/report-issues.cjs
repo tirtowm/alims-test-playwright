@@ -33,35 +33,47 @@ async function evidence({ github, context, result, key, run }) {
   return lines;
 }
 
-module.exports = async function reportIssues({ github, context, reportFile = process.env.ALIMS_JSON_REPORT }) {
+module.exports = async function reportIssues({ github, context, closePassed = false, reportFile = process.env.ALIMS_JSON_REPORT }) {
   const report = JSON.parse(fs.readFileSync(reportFile, 'utf8'));
-  const failures = [];
+  const outcomes = [];
   function visit(suite, parents) {
     for (const spec of suite.specs || []) {
       for (const test of spec.tests) {
-        if (test.status !== 'unexpected') continue;
+        const passed = closePassed && test.status === 'expected' && test.expectedStatus === 'passed' &&
+          test.results.at(-1)?.status === 'passed';
+        if (!passed && test.status !== 'unexpected') continue;
         const title = [...parents, spec.title].filter(Boolean).join(' › ');
         const key = JSON.stringify([spec.file, title, test.projectName]);
         const marker = '<!-- alims-qa:' + createHash('sha256').update(key).digest('hex') + ' -->';
-        failures.push({ spec, test, title, marker });
+        outcomes.push({ spec, test, title, marker, passed });
       }
     }
     for (const child of suite.suites || []) visit(child, [...parents, child.title]);
   }
   for (const suite of report.suites) visit(suite, []);
-  if (!failures.length) return;
+  if (!outcomes.length) return;
 
   const target = context.repo;
   const open = await github.paginate(github.rest.issues.listForRepo, { ...target, state: 'open', per_page: 100 });
   const run = process.env.GITHUB_SERVER_URL + '/' + process.env.GITHUB_REPOSITORY +
     '/actions/runs/' + context.runId + '/attempts/' + process.env.GITHUB_RUN_ATTEMPT;
-  for (const { spec, test, title, marker } of failures) {
+  for (const { spec, test, title, marker, passed } of outcomes) {
+    const existing = open.find(issue => !issue.pull_request && issue.body?.includes(marker));
+    if (passed) {
+      if (existing) {
+        const issue = { ...target, issue_number: existing.number };
+        const body = ['Skenario **' + title + '** lulus saat diuji ulang.',
+          '**Commit** `' + context.sha + '`', '[Buka run GitHub Actions](' + run + ')'].join('\n\n');
+        await github.rest.issues.createComment({ ...issue, body });
+        await github.rest.issues.update({ ...issue, state: 'closed', state_reason: 'completed' });
+      }
+      continue;
+    }
     const actual = test.results.at(-1)?.status || 'unknown';
     const body = [marker, '**Skenario** ' + title, '**Lokasi** `' + spec.file + ':' + spec.line + '`',
       '**Status Playwright** aktual `' + actual + '`, ekspektasi `' + test.expectedStatus + '`',
       '**Commit** `' + context.sha + '`', ...await evidence({ github, context, result: test.results.at(-1), key: marker, run }),
       '[Buka run GitHub Actions](' + run + ')'].join('\n\n');
-    const existing = open.find(issue => !issue.pull_request && issue.body?.includes(marker));
     if (existing) {
       await github.rest.issues.createComment({ ...target, issue_number: existing.number, body });
     } else {

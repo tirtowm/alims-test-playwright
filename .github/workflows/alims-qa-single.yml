@@ -256,13 +256,15 @@ jobs:
           $pattern = ' ' + [regex]::Escape($env:SCENARIO) + '$'
           npx.cmd playwright test --grep "$pattern" --reporter=list,json
 
-      - name: Laporkan skenario gagal ke GitHub Issues
-        if: ${{ failure() && steps.playwright.outcome == 'failure' }}
+      - name: Perbarui issue sesuai hasil skenario
+        if: ${{ !cancelled() && (steps.playwright.outcome == 'success' || steps.playwright.outcome == 'failure') }}
         uses: actions/github-script@v7
         env:
+          TEST_OUTCOME: ${{ steps.playwright.outcome }}
           ALIMS_JSON_REPORT: ${{ runner.temp }}/alims-${{ github.run_id }}-${{ github.run_attempt }}.json
         with:
-          script: await require('./scripts/report-issues.cjs')({ github, context })
+          script: |
+            await require('./scripts/report-issues.cjs')({ github, context, closePassed: process.env.TEST_OUTCOME === 'success' })
 
       - name: Bersihkan konfigurasi QA dari workspace runner
         if: always()
