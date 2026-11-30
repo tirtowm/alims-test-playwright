@@ -1,0 +1,11 @@
+name: Siapkan workspace spec
+description: Pastikan Chromium tersedia dan tandai workspace untuk job dalam run ini.
+runs:
+  using: composite
+  steps:
+    - shell: powershell
+      run: |
+        npx.cmd playwright install chromium
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        $stamp = "$env:GITHUB_REPOSITORY/$env:GITHUB_RUN_ID/$env:GITHUB_SHA"
+        Set-Content -LiteralPath '.alims-spec-ready' -Value $stamp -Encoding ascii

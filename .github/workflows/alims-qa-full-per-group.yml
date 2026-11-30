@@ -31,6 +31,9 @@ jobs:
       - name: Periksa TypeScript
         run: npm.cmd run check
 
+      - name: Siapkan Chromium dan tandai workspace siap
+        uses: ./.github/actions/ready-spec-workspace
+
       - name: Daftar spec Playwright
         id: plan
         uses: actions/github-script@v7

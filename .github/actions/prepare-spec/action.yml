@@ -10,7 +10,30 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Periksa workspace dari job sebelumnya
+      id: workspace
+      shell: powershell
+      run: |
+        $stamp = "$env:GITHUB_REPOSITORY/$env:GITHUB_RUN_ID/$env:GITHUB_SHA"
+        $ready = (Test-Path -LiteralPath '.alims-spec-ready' -PathType Leaf) -and
+                 ((Get-Content -LiteralPath '.alims-spec-ready' -Raw).Trim() -ceq $stamp) -and
+                 (Test-Path -LiteralPath 'node_modules/@playwright/test/cli.js') -and
+                 (Test-Path -LiteralPath 'node_modules/@actions/artifact/package.json')
+        if ($ready) {
+          $head = git rev-parse --verify HEAD
+          $ready = $LASTEXITCODE -eq 0 -and $head -ceq $env:GITHUB_SHA
+        }
+        if ($ready) {
+          $changed = git status --porcelain --untracked-files=no
+          $ready = $LASTEXITCODE -eq 0 -and !$changed
+        }
+        "ready=$ready" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+        if ($ready) { Write-Host 'Workspace run ini siap dipakai kembali.' }
+        else { Write-Host 'Menyiapkan workspace pada runner ini.' }
+        exit 0
+
     - name: Ambil kode proyek
+      if: steps.workspace.outputs.ready != 'True'
       uses: actions/checkout@v4
 
     - name: Siapkan Node.js
@@ -19,11 +42,12 @@ runs:
         node-version: '24'
 
     - name: Pasang dependensi
+      if: steps.workspace.outputs.ready != 'True'
       uses: ./.github/actions/qa-dependencies
 
-    - name: Pasang Chromium
-      shell: powershell
-      run: npx.cmd playwright install chromium
+    - name: Siapkan Chromium dan tandai workspace siap
+      if: steps.workspace.outputs.ready != 'True'
+      uses: ./.github/actions/ready-spec-workspace
 
     - name: Siapkan konfigurasi tenant QA
       env:
