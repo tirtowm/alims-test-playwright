@@ -28,6 +28,9 @@ jobs:
       - name: Pasang dependensi
         uses: ./.github/actions/qa-dependencies
 
+      - name: Periksa TypeScript
+        run: npm.cmd run check
+
       - name: Daftar spec Playwright
         id: plan
         uses: actions/github-script@v7
@@ -46,35 +49,11 @@ jobs:
         spec: ${{ fromJSON(needs.plan.outputs.specs) }}
     runs-on: [self-hosted, Windows, X64, alims-dev]
     steps:
-      - name: Ambil kode proyek
-        uses: actions/checkout@v4
-
-      - name: Siapkan Node.js
-        uses: actions/setup-node@v4
+      - name: Siapkan lingkungan QA
+        uses: tirtowm/alims-test-playwright/.github/actions/prepare-spec@main
         with:
-          node-version: '24'
-
-      - name: Pasang dependensi
-        uses: ./.github/actions/qa-dependencies
-
-      - name: Periksa TypeScript
-        run: npm.cmd run check
-
-      - name: Pasang Chromium
-        run: npx.cmd playwright install chromium
-
-      - name: Siapkan konfigurasi tenant QA
-        env:
-          QA_ENV: ${{ secrets.ALIMS_QA_ENV }}
-          QA_FIXTURES: ${{ secrets.ALIMS_QA_FIXTURES }}
-        run: |
-          if (!$env:QA_ENV -or !$env:QA_FIXTURES) {
-            throw 'Isi secrets ALIMS_QA_ENV dan ALIMS_QA_FIXTURES untuk suite lengkap.'
-          }
-          $null = $env:QA_FIXTURES | ConvertFrom-Json -ErrorAction Stop
-          $utf8 = [Text.UTF8Encoding]::new($false)
-          [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE '.env'), $env:QA_ENV, $utf8)
-          [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE 'fixtures.local.json'), $env:QA_FIXTURES, $utf8)
+          qa-env: ${{ secrets.ALIMS_QA_ENV }}
+          qa-fixtures: ${{ secrets.ALIMS_QA_FIXTURES }}
 
       - name: Jalankan spec lalu uji ulang setiap skenario gagal
         env:

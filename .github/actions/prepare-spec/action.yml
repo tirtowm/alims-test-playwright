@@ -1,0 +1,40 @@
+name: Siapkan lingkungan QA ALiMS
+description: Ambil kode run dan siapkan runner Windows untuk satu spec.
+inputs:
+  qa-env:
+    description: Konfigurasi tenant QA
+    required: true
+  qa-fixtures:
+    description: Data fixture tenant QA
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Ambil kode proyek
+      uses: actions/checkout@v4
+
+    - name: Siapkan Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+
+    - name: Pasang dependensi
+      uses: ./.github/actions/qa-dependencies
+
+    - name: Pasang Chromium
+      shell: powershell
+      run: npx.cmd playwright install chromium
+
+    - name: Siapkan konfigurasi tenant QA
+      env:
+        QA_ENV: ${{ inputs.qa-env }}
+        QA_FIXTURES: ${{ inputs.qa-fixtures }}
+      shell: powershell
+      run: |
+        if (!$env:QA_ENV -or !$env:QA_FIXTURES) {
+          throw 'Isi secrets ALIMS_QA_ENV dan ALIMS_QA_FIXTURES untuk suite lengkap.'
+        }
+        $null = $env:QA_FIXTURES | ConvertFrom-Json -ErrorAction Stop
+        $utf8 = [Text.UTF8Encoding]::new($false)
+        [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE '.env'), $env:QA_ENV, $utf8)
+        [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE 'fixtures.local.json'), $env:QA_FIXTURES, $utf8)
