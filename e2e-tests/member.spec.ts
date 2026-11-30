@@ -337,6 +337,13 @@ test('AL-017 Bebas pustaka dua member @write @P1', async ({ session }) => {
     await admin.goto('/staff/clearances');
     if(new URL(admin.url()).pathname.endsWith('/login')){await login(admin,'Approver');await admin.goto('/staff/clearances');}
     await row(admin, reason).getByRole('link').first().click();
+    if (decision === f.issueLabel && await button(admin, 'Confirm review').isVisible()) {
+      const request = new URL(admin.url()).pathname;
+      const reviewer = await session('Reviewer');
+      await reviewer.goto(request);
+      await action(reviewer, 'Confirm review');
+      await admin.goto(request);
+    }
     if(decision===f.correctionLabel) await admin.locator('form').filter({has:button(admin,decision)}).locator('[name=reason]').fill(reason);
     await action(admin, decision);
     await openPortal(p,'/member/clearances');

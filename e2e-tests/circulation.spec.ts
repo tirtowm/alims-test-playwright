@@ -156,12 +156,18 @@ for (const scenario of ['AL-016','AL-034']) {
         const member=await session('Member');
         await member.goto('/member#charges');
         if(new URL(member.url()).pathname.endsWith('/login')){await login(member,'Member');await member.goto('/member#charges');}
-        await expect(member.locator('#charges').getByText('Lost #'+charge+' · Outstanding: '+f.expectedCharge,{exact:true})).toBeVisible();
+        await expectMemberBalance(member, 'Lost', charge!, f.expectedCharge);
         const report = await chargeTransactions(staff,f.memberNumber,charge!);
         expect(report.filter(r=>r['Transaction']==='Charge').map(r=>r['Amount (IDR)'])).toEqual([f.expectedCharge]);
       }
     }
   });
+}
+async function expectMemberBalance(member: import('@playwright/test').Page, kind: string, id: string, amount: string) {
+  const entry = member.locator('#charges .member-charge-row').filter({has: member.getByText('#' + id, {exact: true})});
+  await expect(entry.locator('span').first()).toHaveText(kind + ' #' + id);
+  await expect(entry.getByText('Outstanding', {exact: true})).toBeVisible();
+  await expect(entry.locator('strong')).toHaveText(amount);
 }
 async function chargeTransactions(staff:import('@playwright/test').Page, member:string, id:string) {
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());
@@ -196,12 +202,16 @@ test('AL-035 Pembayaran denda @write @P0', async ({ session }, info) => {
       await login(member,'Member');
       await member.goto('/member#charges');
     }
-    return ledger.innerText();
+    await expect(ledger).toBeVisible();
   }
-  const overdueIds = (s:string) => Array.from(s.matchAll(/Overdue #(\d+) · Outstanding:/g), m=>m[1]);
-  const prior = new Set(overdueIds(await readLedger()));
+  async function overdueIds() {
+    await readLedger();
+    const labels = ledger.locator('.member-charge-row > span:first-child').filter({hasText: /^Overdue\s*#/});
+    return (await labels.locator('small').allTextContents()).map(label => label.trim().slice(1));
+  }
+  const prior = new Set(await overdueIds());
   const [barcode] = await seedLoans(staff,'AL-035',f.memberNumber,1,Number(f.amount));
-  const newIds = overdueIds(await readLedger()).filter(id=>!prior.has(id));
+  const newIds = (await overdueIds()).filter(id=>!prior.has(id));
   expect(newIds,'Satu tagihan overdue baru untuk anggota uji').toHaveLength(1);
   const id = newIds[0];
   const reference = '[Playwright] Pembayaran '+barcode;
@@ -210,7 +220,7 @@ test('AL-035 Pembayaran denda @write @P0', async ({ session }, info) => {
   async function checkBalance(paid:boolean) {
     const balance = paid ? f.zeroBalance : f.displayAmount;
     await readLedger();
-    await expect(ledger.getByText('Overdue #'+id+' · Outstanding: '+balance,{exact:true})).toBeVisible();
+    await expectMemberBalance(member, 'Overdue', id, balance);
     const rows=await chargeTransactions(staff,f.memberNumber,id);
     expect(rows).toHaveLength(paid?2:1);
     const amounts=rows.map(r=>[r['Transaction'],r['Amount (IDR)']]);

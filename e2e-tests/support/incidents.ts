@@ -24,11 +24,24 @@ export async function seedLoans(page: Page, scenario: string, member: string, co
           ? ['LOAN-'+code,member,code,date.format(today),date.format(due),null,0,0,0,0,null,title]
           : ['LOAN-'+code,member,code,loanDay,previousDay,date.format(today),1,overdueFine,0,0,null,title];
     }
-    await page.goto('/staff/excel-import');
-    const form=page.locator('form').filter({has:page.locator('input[name=kind][value="'+kind+'"]')});
-    await form.locator('input[type=file]').setInputFiles({name:'[Playwright] '+kind+' '+run+'.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from(await workbook.xlsx.writeBuffer())});
-    await form.evaluate((el: HTMLFormElement)=>el.requestSubmit());
-    await page.waitForURL(/\/staff\/excel-import\/\d+/);
+    const upload = {name:'[Playwright] '+kind+' '+run+'.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from(await workbook.xlsx.writeBuffer())};
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      await openStaff(page, '/staff/excel-import');
+      const form=page.locator('form').filter({has:page.locator('input[name=kind][value="'+kind+'"]')});
+      await form.locator('input[type=file]').setInputFiles(upload);
+      const [response] = await Promise.all([
+        page.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname === '/staff/excel-import/preview'),
+        form.evaluate((el: HTMLFormElement)=>el.requestSubmit()),
+      ]);
+      if (response.status() === 429 && attempt < 3) {
+        const seconds = Number(response.headers()['retry-after']);
+        await new Promise(resolve => setTimeout(resolve, 1000 * (Number.isFinite(seconds) && seconds > 0 ? seconds + 1 : 60)));
+        continue;
+      }
+      expect(response.status(), 'Respons unggah '+kind).toBeLessThan(400);
+      await page.waitForURL(/\/staff\/excel-import\/\d+/, {timeout: 30000});
+      break;
+    }
     console.log(scenario, kind, new URL(page.url()).pathname, codes.join(', '));
     const save=button(page,'Save to ALiMS');
     const job = new URL(page.url()).pathname;
@@ -46,7 +59,7 @@ export async function seedLoans(page: Page, scenario: string, member: string, co
           await page.goto(job);
         }
         const body=await page.locator('main').innerText();
-        if (/Needs correction|Failed/i.test(body)) throw new Error(body.slice(0,1800));
+        if (/^Failed$|^Needs correction\s*\n\s*[1-9]\d*\s*$/im.test(body)) throw new Error(body.slice(0,1800));
         return stage==='preview' ? save.isVisible() : body.includes('Created: '+count+' · Previously imported: 0');
       },{timeout:180000,intervals:[5000,10000,15000]}).toBeTruthy();
       if(stage==='preview'){
