@@ -39,9 +39,11 @@ module.exports = async function runGroups({ github, context, core, exec, retestF
         env: { ...env, PLAYWRIGHT_BLOB_OUTPUT_FILE: blob },
         ignoreReturnCode: true,
       });
-      if (code !== 0) failed = true;
-      const { stats, suites } = JSON.parse(fs.readFileSync(json, 'utf8'));
+      const { stats, suites, errors } = JSON.parse(fs.readFileSync(json, 'utf8'));
+      const queuedBefore = queue.size;
       if (retestFailures) for (const suite of suites) collectFailures(suite, []);
+      const allFailuresQueued = stats.unexpected > 0 && queue.size - queuedBefore === stats.unexpected;
+      if (errors?.length || ((code !== 0 || stats.unexpected > 0) && !allFailuresQueued)) failed = true;
       if (stats.unexpected) await reportIssues({ github, context, reportFile: json });
       if (!fs.existsSync(blob)) throw new Error('Laporan blob tidak terbentuk.');
       fs.renameSync(blob, path.join(blobs, 'group-' + index + '.zip'));
@@ -67,6 +69,7 @@ module.exports = async function runGroups({ github, context, core, exec, retestF
       if (stats.expected + stats.unexpected + stats.skipped + stats.flaky !== 1)
         throw new Error('Uji ulang harus memilih tepat satu tes.');
       const passed = code === 0 && stats.expected === 1 && !errors?.length;
+      if (!passed) failed = true;
       await reportIssues({ github, context, reportFile: json, closePassed: passed, retest: true });
       retests.push([scenario, passed ? 'Lulus' : stats.unexpected ? 'Gagal' : 'Belum terverifikasi']);
     } catch (error) {
