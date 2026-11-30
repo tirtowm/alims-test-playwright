@@ -2,17 +2,23 @@ const fs = require('node:fs');
 const path = require('node:path');
 const reportIssues = require('./report-issues.cjs');
 
-module.exports = async function runGroups({ github, context, core, exec, retestFailures = false }) {
+async function listSpecs(exec) {
+  const cli = require.resolve('@playwright/test/cli');
+  const { stdout } = await exec.getExecOutput(process.execPath, [cli, 'test', '--list', '--reporter=json'], { silent: true });
+  const plan = JSON.parse(stdout);
+  const files = [...new Set(plan.suites.map(suite => suite.file))].sort();
+  if (!files.length) throw new Error('Tidak ada spec dalam daftar Playwright.');
+  return files;
+}
+
+module.exports = async function runGroups({ github, context, core, exec, spec, groupIndex = 0, retestFailures = false }) {
   const cli = require.resolve('@playwright/test/cli');
   const temp = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP, 'alims-groups-'));
   const json = path.join(temp, 'results.json');
   const blobs = path.join(temp, 'blobs');
   fs.mkdirSync(blobs);
   const env = { ...process.env, PLAYWRIGHT_JSON_OUTPUT_FILE: json };
-  await exec.exec(process.execPath, [cli, 'test', '--list', '--reporter=json'], { env });
-  const plan = JSON.parse(fs.readFileSync(json, 'utf8'));
-  const files = [...new Set(plan.suites.map(suite => suite.file))].sort();
-  if (!files.length) throw new Error('Tidak ada spec dalam daftar Playwright.');
+  const files = spec ? [spec] : await listSpecs(exec);
 
   const summary = [['Spec', 'Lulus', 'Flaky', 'Gagal', 'Dilewati']];
   const queue = new Set();
@@ -46,7 +52,7 @@ module.exports = async function runGroups({ github, context, core, exec, retestF
       if (errors?.length || ((code !== 0 || stats.unexpected > 0) && !allFailuresQueued)) failed = true;
       if (stats.unexpected) await reportIssues({ github, context, reportFile: json });
       if (!fs.existsSync(blob)) throw new Error('Laporan blob tidak terbentuk.');
-      fs.renameSync(blob, path.join(blobs, 'group-' + index + '.zip'));
+      fs.renameSync(blob, path.join(blobs, 'group-' + (groupIndex + index) + '.zip'));
       summary.push([file, stats.expected, stats.flaky, stats.unexpected, stats.skipped].map(String));
     } catch (error) {
       core.error(file + ': ' + error.message);
@@ -87,3 +93,5 @@ module.exports = async function runGroups({ github, context, core, exec, retestF
   await core.summary.write();
   if (failed) core.setFailed('Ada spec atau langkah pelaporan yang gagal. Lihat log per spec.');
 };
+
+module.exports.listSpecs = listSpecs;
