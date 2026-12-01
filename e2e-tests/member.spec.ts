@@ -1,6 +1,6 @@
 import { checkout,quickReturn } from './support/circulation';
 import { fresh, login } from './support/alims';
-import {openStaff,openPortal,oneSeat,newCatalog,newCopy,newBorrower} from './support/setup';
+import {openStaff,openPortal,withOccupiedLicense,newCatalog,newCopy,newBorrower} from './support/setup';
 import {
   test,
   expect,
@@ -316,7 +316,13 @@ for (const id of ['AL-009', 'AL-011'])
 test('AL-019 Pinjaman lisensi tunggal @write @P1', async ({ session }) => {
   writes();
   test.setTimeout(240000);
-  await oneSeat('AL-019',await session('Admin'),await session('Reviewer'),await session('Approver'),await session('QaA'),await session('QaB'));
+  const secondMember = await session('QaB');
+  await withOccupiedLicense('AL-019', await session('Admin'), await session('Reviewer'),
+    await session('Approver'), await session('QaA'), secondMember, async (releaseFirstLoan, secondLoan) => {
+      await releaseFirstLoan();
+      await secondMember.reload();
+      await expect(secondLoan).toContainText('Ready to start');
+    });
 });
 test('AL-017 Bebas pustaka dua member @write @P1', async ({ session }) => {
   writes();

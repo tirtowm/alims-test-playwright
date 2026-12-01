@@ -22,6 +22,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   reporter: [
+    ['./e2e-tests/support/circulation-seed-plan.ts'],
     ['list'],
     ...(process.env.ALIMS_JSON_REPORT
       ? [['json', { outputFile: process.env.ALIMS_JSON_REPORT }] as ['json', { outputFile: string }]]

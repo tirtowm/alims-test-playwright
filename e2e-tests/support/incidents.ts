@@ -4,9 +4,15 @@ import { randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
 import { button, expect, login, row } from './alims';
 
-export async function seedLoans(page: Page, scenario: string, member: string, count: number, overdueFine?: number) {
+export type LoanRequest = { scenario: string; member: string; count: number; overdueFine?: number };
+
+export async function seedLoans(page: Page, requests: LoanRequest[]) {
   const run = randomUUID().slice(0, 13);
-  const codes = Array.from({length: count}, (_, i) => 'PW-' + scenario + '-' + run + '-' + (i+1));
+  const rows = requests.flatMap(request =>
+    Array.from({ length: request.count }, (_, i) => ({
+      ...request, code: 'PW-' + request.scenario + '-' + run + '-' + (i + 1),
+    }))
+  );
   const date = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta'});
   const today = new Date();
   const due = new Date(today.getTime() + 7 * 86400000);
@@ -16,7 +22,7 @@ export async function seedLoans(page: Page, scenario: string, member: string, co
     const workbook = new ExcelJS.Workbook();
     await workbook.xlsx.readFile('test-assets/seed-' + kind + '.xlsx');
     const sheet = workbook.getWorksheet('Data')!;
-    for (const [i, code] of codes.entries()) {
+    for (const [i, { code, member, overdueFine }] of rows.entries()) {
       const title = '[Playwright] ' + code;
       sheet.getRow(i+2).values = kind === 'bibliography'
         ? ['CAT-'+code,title,null,null,null,null,null,null,today.getFullYear().toString(),'BOOK','id',null,null,null,null,null,title,code,'MAIN']
@@ -42,7 +48,7 @@ export async function seedLoans(page: Page, scenario: string, member: string, co
       await page.waitForURL(/\/staff\/excel-import\/\d+/, {timeout: 30000});
       break;
     }
-    console.log(scenario, kind, new URL(page.url()).pathname, codes.join(', '));
+    console.log(kind, new URL(page.url()).pathname, rows.map(row => row.code).join(', '));
     const save=button(page,'Save to ALiMS');
     const job = new URL(page.url()).pathname;
     for (const stage of ['preview','commit']) {
@@ -60,7 +66,7 @@ export async function seedLoans(page: Page, scenario: string, member: string, co
         }
         const body=await page.locator('main').innerText();
         if (/^Failed$|^Needs correction\s*\n\s*[1-9]\d*\s*$/im.test(body)) throw new Error(body.slice(0,1800));
-        return stage==='preview' ? save.isVisible() : body.includes('Created: '+count+' · Previously imported: 0');
+        return stage==='preview' ? save.isVisible() : body.includes('Created: '+rows.length+' · Previously imported: 0');
       },{timeout:180000,intervals:[5000,10000,15000]}).toBeTruthy();
       if(stage==='preview'){
         const [response]=await Promise.all([
@@ -71,7 +77,7 @@ export async function seedLoans(page: Page, scenario: string, member: string, co
       }
     }
   }
-  return codes;
+  return rows;
 }
 
 export async function newIncident(page:Page, member:string, code:string, kind:'lost'|'damaged', amount:string) {

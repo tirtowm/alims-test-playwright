@@ -41,7 +41,7 @@ module.exports = async function runGroups({ github, context, core, exec, spec, g
       const blob = path.join(temp, 'current', 'report.zip');
       const parts = file.split(/[\\/]/).map(part => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
       const filter = '(?:^|[\\\\/])' + parts.join('[\\\\/]') + '$';
-      const code = await exec.exec(process.execPath, [cli, 'test', filter, '--reporter=list,json,blob'], {
+      const code = await exec.exec(process.execPath, [cli, 'test', filter, '--reporter=list,json,blob,./e2e-tests/support/circulation-seed-plan.ts'], {
         env: { ...env, PLAYWRIGHT_BLOB_OUTPUT_FILE: blob },
         ignoreReturnCode: true,
       });
@@ -69,7 +69,7 @@ module.exports = async function runGroups({ github, context, core, exec, spec, g
       fs.writeFileSync(selection, scenario + '\n');
       fs.rmSync(json, { force: true });
       const code = await exec.exec(process.execPath, [
-        cli, 'test', '--test-list', selection, '--retries=0', '--workers=1', '--reporter=list,json',
+        cli, 'test', '--test-list', selection, '--retries=0', '--workers=1', '--reporter=list,json,./e2e-tests/support/circulation-seed-plan.ts',
       ], { env, ignoreReturnCode: true });
       const { stats, errors } = JSON.parse(fs.readFileSync(json, 'utf8'));
       if (stats.expected + stats.unexpected + stats.skipped + stats.flaky !== 1)

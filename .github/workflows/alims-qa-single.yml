@@ -254,7 +254,7 @@ jobs:
           PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/alims-${{ github.run_id }}-${{ github.run_attempt }}.json
         run: |
           $pattern = ' ' + [regex]::Escape($env:SCENARIO) + '$'
-          npx.cmd playwright test --grep "$pattern" --reporter=list,json
+          npx.cmd playwright test --grep "$pattern" --reporter=list,json,./e2e-tests/support/circulation-seed-plan.ts
 
       - name: Perbarui issue sesuai hasil skenario
         if: ${{ !cancelled() && (steps.playwright.outcome == 'success' || steps.playwright.outcome == 'failure') }}

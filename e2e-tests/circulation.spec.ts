@@ -1,4 +1,7 @@
 import {openPortal,newCatalog,newCopy,newBorrower} from './support/setup';
+import { readFileSync, writeFileSync, existsSync, renameSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Page } from '@playwright/test';
 import { seedLoans, newIncident } from './support/incidents';
 import {
   test,
@@ -14,6 +17,59 @@ import {
   fresh,
 } from './support/alims';
 import { checkout, quickReturn, memberDesk } from './support/circulation';
+// Keep selected cases in one worker, while allowing later tests to run after a failure.
+test.describe.configure({ mode: 'default' });
+
+async function readLedger(page: Page) {
+  if (new URL(page.url()).pathname === '/member') await page.reload();
+  await openPortal(page, '/member#charges', 'Member');
+  const ledger = page.locator('#charges');
+  await expect(ledger).toBeVisible();
+  return ledger;
+}
+
+type SeedResult = { codes: string[]; overdueId?: string };
+type SeedPlan = { directory: string; groups: Record<string, string>[] };
+
+async function circulationSeed(session: (role: 'Admin' | 'Member') => Promise<Page>, scenario: string): Promise<SeedResult> {
+  const info = test.info();
+  const plan: SeedPlan | undefined = process.env.ALIMS_CIRCULATION_PLAN
+    ? JSON.parse(process.env.ALIMS_CIRCULATION_PLAN) : undefined;
+  const group = plan?.groups.find(group => group[info.testId] === scenario);
+  const manifest = group && plan ? join(plan.directory, Object.keys(group)[0] + '.json') : undefined;
+  // A replacement worker can use untouched rows. A retry needs fresh data.
+  if (manifest && !info.retry && existsSync(manifest)) {
+    return JSON.parse(readFileSync(manifest, 'utf8'))[scenario];
+  }
+  const selected = group && !info.retry ? Object.values(group) : [scenario];
+  const requests = selected.map(id => {
+    const f = fixture(id === 'AL-034' ? 'AL-016' : id);
+    return { scenario: id, member: f.memberNumber, count: id === 'AL-034' ? 4 : 1,
+      overdueFine: id === 'AL-035' ? Number(f.amount) : undefined };
+  });
+  const staff = await session('Admin');
+  const member = selected.includes('AL-035') ? await session('Member') : undefined;
+  async function overdueIds(page: Page) {
+    const ledger = await readLedger(page);
+    const labels = ledger.locator('.member-charge-row > span:first-child').filter({ hasText: /^Overdue\s*#/ });
+    return (await labels.locator('small').allTextContents()).map(label => label.trim().slice(1));
+  }
+  const prior = new Set(member ? await overdueIds(member) : []);
+  const rows = await seedLoans(staff, requests);
+  const result: Record<string, SeedResult> = {};
+  for (const row of rows) (result[row.scenario] ??= { codes: [] }).codes.push(row.code);
+  if (member) {
+    const added = (await overdueIds(member)).filter(id => !prior.has(id));
+    expect(added, 'Satu tagihan overdue baru untuk anggota uji').toHaveLength(1);
+    result['AL-035'].overdueId = added[0];
+  }
+  if (manifest && !info.retry) {
+    writeFileSync(manifest + '.tmp', JSON.stringify(result));
+    renameSync(manifest + '.tmp', manifest);
+  }
+  return result[scenario];
+}
+
 for (const id of ['AL-012', 'AL-020', 'AL-023']) {
   test(
     id + ' Sirkulasi eksemplar @write ' + (id === 'AL-012' ? '@P0' : '@P1'),
@@ -92,7 +148,7 @@ for (const [id, kind] of [
       const f = fixture(id),
         staff = await session('Admin');
       test.setTimeout(900000);
-      const [barcode] = await seedLoans(staff,id,f.memberNumber,1);
+      const { codes: [barcode] } = await circulationSeed(session, id);
       await staff.goto('/staff/circulation?'+new URLSearchParams({member_number:f.memberNumber,barcode}));
       const loan = row(staff,barcode).filter({has:button(staff,'Special handling')});
       await expect(loan).toHaveCount(1);
@@ -134,7 +190,7 @@ for (const scenario of ['AL-016','AL-034']) {
     const cases: ['lost'|'damaged','approve'|'reject'][] = scenario==='AL-016'
       ? [['lost','approve']]
       : [['damaged','approve'],['damaged','reject'],['lost','approve'],['lost','reject']];
-    const codes=await seedLoans(staff,scenario,f.memberNumber,cases.length);
+    const { codes } = await circulationSeed(session, scenario);
     const reviewer=await session('Approver');
     for (const [i,[kind,decision]] of cases.entries()) {
       const incident=await newIncident(staff,f.memberNumber,codes[i],kind,f.amount);
@@ -194,32 +250,15 @@ test('AL-035 Pembayaran denda @write @P0', async ({ session }, info) => {
   const f = fixture('AL-035');
   const staff = await session('Admin');
   const member = await session('Member');
-  const ledger = member.locator('#charges');
-  async function readLedger() {
-    if (new URL(member.url()).pathname === '/member') await member.reload();
-    else await member.goto('/member#charges');
-    if(new URL(member.url()).pathname.endsWith('/login')) {
-      await login(member,'Member');
-      await member.goto('/member#charges');
-    }
-    await expect(ledger).toBeVisible();
-  }
-  async function overdueIds() {
-    await readLedger();
-    const labels = ledger.locator('.member-charge-row > span:first-child').filter({hasText: /^Overdue\s*#/});
-    return (await labels.locator('small').allTextContents()).map(label => label.trim().slice(1));
-  }
-  const prior = new Set(await overdueIds());
-  const [barcode] = await seedLoans(staff,'AL-035',f.memberNumber,1,Number(f.amount));
-  const newIds = (await overdueIds()).filter(id=>!prior.has(id));
-  expect(newIds,'Satu tagihan overdue baru untuk anggota uji').toHaveLength(1);
-  const id = newIds[0];
+  const { codes: [barcode], overdueId } = await circulationSeed(session, 'AL-035');
+  if (!overdueId) throw Error('ID tagihan overdue belum tersedia');
+  const id = overdueId;
   const reference = '[Playwright] Pembayaran '+barcode;
   const deskPath = '/staff/circulation?section=charges&member_number='+f.memberNumber;
   const charge = staff.locator('tr').filter({has:staff.locator('th[scope=row] small').filter({hasText:new RegExp('^#'+id+'$')})});
   async function checkBalance(paid:boolean) {
     const balance = paid ? f.zeroBalance : f.displayAmount;
-    await readLedger();
+    await readLedger(member);
     await expectMemberBalance(member, 'Overdue', id, balance);
     const rows=await chargeTransactions(staff,f.memberNumber,id);
     expect(rows).toHaveLength(paid?2:1);

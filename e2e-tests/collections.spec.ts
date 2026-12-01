@@ -10,7 +10,7 @@ import {
   button,
   input,
 } from './support/alims';
-import type { Locator } from '@playwright/test';
+import { errors, type Locator } from '@playwright/test';
 // Filament memakai select native dan combobox pencarian pada formulir yang berbeda.
 async function choose(field: Locator, label: string) {
   if (await field.evaluate((el) => el.tagName === 'SELECT'))
@@ -23,7 +23,7 @@ async function choose(field: Locator, label: string) {
       .click();
   }
 }
-import {oneSeat,field,selectRecord,newCatalog,newCopy,newDigitalFile} from './support/setup';
+import {withOccupiedLicense,field,selectRecord,newCatalog,newCopy,newDigitalFile} from './support/setup';
 test('AL-036 Buat member @write @P0', async ({ session }) => {
   writes();
   const f = fixture('AL-036'), p = await session('Admin'), name = fresh('Member');
@@ -98,7 +98,7 @@ test('AL-039 Tambah digital file @write @P1', async ({ session }) => {
 test('AL-040 Atur lisensi dan kapasitas @write @P1', async ({ session }) => {
   writes();
   test.setTimeout(240000);
-  await oneSeat('AL-040',await session('Admin'),await session('Reviewer'),await session('Approver'),await session('QaA'),await session('QaB'));
+  await withOccupiedLicense('AL-040',await session('Admin'),await session('Reviewer'),await session('Approver'),await session('QaA'),await session('QaB'));
 });
 test('AL-024 Master lokasi @write @P2', async ({ session }) => {
   writes();
@@ -182,7 +182,15 @@ test('AL-026 Validasi workbook dan impor ulang @write @P2', async ({
     await p.waitForURL(/\/staff\/excel-import\/\d+/);
     // ALiMS refreshes the progress page until the worker has finished.
     const job=new URL(p.url()).pathname;
-    await expect.poll(async()=>{await openStaff(p,job);return p.locator('main').innerText();},{timeout:150000,intervals:[5000,10000,15000]}).toContain(f.importError);
+    const result = p.locator('main').filter({ hasText: f.importError });
+    try {
+      await result.waitFor({ state: 'visible', timeout: 120000 });
+    } catch (error) {
+      if (!(error instanceof errors.TimeoutError)) throw error;
+      // Recover once if the progress page stopped updating or the session expired.
+      await openStaff(p, job);
+      await expect(p.locator('main')).toContainText(f.importError, { timeout: 30000 });
+    }
     if (f.importMode === 'partial') await action(p, f.confirmImportLabel);
   }
   await p.goto('/admin/items?search='+encodeURIComponent(f.newBarcode1));

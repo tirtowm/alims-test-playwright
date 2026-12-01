@@ -309,13 +309,14 @@ export async function newBorrower(
   return number;
 }
 
-export async function oneSeat(
+export async function withOccupiedLicense(
   id: string,
   p: Page,
   reviewer: Page,
   approver: Page,
   a: Page,
   b: Page,
+  verifyHandoff?: (releaseFirstLoan: () => Promise<void>, secondLoan: ReturnType<typeof row>) => Promise<void>,
 ) {
   const f = fixture('AL-040'),
     name = fresh(id + ' Lisensi');
@@ -390,18 +391,20 @@ export async function oneSeat(
     await expect(loans(a)).toContainText('On loan');
     await request(b);
     await expect(loans(b)).toContainText('Waiting for a license');
-    await finish(a, /Return/i);
-    await b.reload();
-    await expect(loans(b)).toContainText('Ready to start');
-    await finish(b, /Cancel/i);
+    if (verifyHandoff) await verifyHandoff(() => finish(a, /Return/i), loans(b));
   } finally {
-    for (const portal of [a, b]) {
+    async function clearLoan(portal: Page) {
       await openPortal(portal, '/member/digital-loans');
       for (const verb of [/Return/i, /Cancel/i])
         if (await loans(portal).getByRole('button', { name: verb }).isVisible())
           await finish(portal, verb);
     }
-    await decision(approver, 'withdraw');
-    await expect(row(approver, name)).toContainText('Withdrawn');
+    try {
+      // Remove the waiting request before releasing the occupied seat.
+      try { await clearLoan(b); } finally { await clearLoan(a); }
+    } finally {
+      await decision(approver, 'withdraw');
+      await expect(row(approver, name)).toContainText('Withdrawn');
+    }
   }
 }
