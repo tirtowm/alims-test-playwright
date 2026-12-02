@@ -244,12 +244,12 @@
     "Modul": "Kartu member",
     "Role": "Member",
     "Prioritas": "P1",
-    "Skenario": "Pratinjau kartu",
+    "Skenario": "Unduh kartu member",
     "Prasyarat": "Login member dengan nomor valid",
     "Data uji": "MEM",
-    "Langkah": "Buka Print, ganti A4 ke Letter dan Code 128 ke Code 39, ubah jumlah salinan, lalu Update preview.",
-    "Expected result": "Pengaturan terpilih bertahan, jumlah kartu mengikuti input dan nomor member benar.",
-    "Cleanup": "Tutup preview tanpa cetak fisik."
+    "Langkah": "Klik Download member card dari dashboard member dan periksa berkas unduhan.",
+    "Expected result": "Unduhan kartu berhasil dan menghasilkan dokumen PDF.",
+    "Cleanup": "Tutup konteks untuk membersihkan berkas unduhan."
   },
   {
     "ID": "AL-022",

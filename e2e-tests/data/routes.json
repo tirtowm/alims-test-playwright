@@ -745,9 +745,9 @@
   },
   {
     "Role eksplorasi": "Member",
-    "Menu": "Print",
-    "URL relatif": "/print/members?ids=10",
-    "Heading atau penanda dari pemetaan": "Print"
+    "Menu": "Download member card",
+    "URL relatif": "/member/card/download",
+    "Heading atau penanda dari pemetaan": "Download member card"
   },
   {
     "Role eksplorasi": "Publik",

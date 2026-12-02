@@ -63,6 +63,15 @@ for (const [index, route] of routes.entries()) {
           navigationStates.set(role, await page.context().storageState());
         };
         if (!navigationStates.has(role)) await authenticate();
+        if (path === '/member/card/download') {
+          await page.goto(dashboard);
+          if (new URL(page.url()).pathname === '/member/login') await authenticate();
+          const card = page.getByRole('link', { name: route.Menu, exact: true });
+          expect(new URL((await card.getAttribute('href'))!, page.url()).pathname).toBe(path);
+          const [download] = await Promise.all([page.waitForEvent('download'), card.click()]);
+          expect(await download.failure()).toBeNull();
+          return;
+        }
         const followFromDashboard = async () => {
         await page.goto(dashboard);
         if (new URL(page.url()).pathname === dashboard + '/login') {
@@ -76,9 +85,7 @@ for (const [index, route] of routes.entries()) {
             .map((el) => (el as HTMLAnchorElement).href)
             .find((s) => {
               const u = new URL(s);
-              return p.startsWith('/print/members?ids=')
-                ? u.pathname === '/print/members' && u.searchParams.has('ids')
-                : u.pathname + u.search + u.hash === p;
+              return u.pathname + u.search + u.hash === p;
             });
         }, path);
         expect(href, 'Tautan tujuan tersedia pada dashboard').toBeTruthy();
@@ -155,7 +162,6 @@ for (const [index, route] of routes.entries()) {
           '/member/lists/bookmark': 'Saved collections',
           '/member/lists/basket': 'Reading List',
           '/member/notifications': 'Notifications',
-          '/print/members': 'Member cards',
         };
         await expect(
           page

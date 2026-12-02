@@ -140,27 +140,17 @@ test('AL-018 Hak baca dan pinjam digital @P1', async ({ session }) => {
     button(p, /Start loan|Borrow digital/).filter({ visible: true }),
   ).toHaveCount(0);
 });
-test('AL-021 UI-154 UI-155 Kartu member dan print @P1', async ({ session }) => {
-  const f = fixture('AL-021'),
-    p = await session('Member');
-  await p.goto('/member');
-  const print = p.getByRole('link', { name: 'Print member card', exact: true });
-  const href = await print.getAttribute('href');
-  expect(href).toBeTruthy();
-  await p.goto(href!);
-  await p.getByLabel('Paper size').selectOption({ label: 'Letter' });
-  await p.getByLabel('Barcode format').selectOption({ label: 'Code 39' });
-  await p.getByLabel('Copies per record').fill('2');
-  await button(p, 'Update preview').click();
-  await expect(p.getByLabel('Copies per record')).toHaveValue('2');
-  await expect(p.getByRole('heading',{name:'Member cards'})).toBeVisible();
-  await expect(p.getByText(f.memberNumber,{exact:true}).first()).toBeVisible();
-  await p.evaluate(() => {
-    window.print = () =>
-      document.documentElement.setAttribute('data-print-called', 'yes');
-  });
-  await button(p, 'Print').click();
-  await expect(p.locator('html')).toHaveAttribute('data-print-called', 'yes');
+test('AL-021 UI-154 UI-155 Unduh kartu member PDF @P1', async ({ session }) => {
+  const page = await session('Member');
+  const card = page.getByRole('link', { name: 'Download member card', exact: true });
+  const [download] = await Promise.all([page.waitForEvent('download'), card.click()]);
+  expect(await download.failure()).toBeNull();
+  expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
+  const file = await download.path();
+  expect(file).toBeTruthy();
+  const pdf = await readFile(file!);
+  expect(pdf.subarray(0, 5).toString('ascii')).toBe('%PDF-');
+  expect(pdf.subarray(-1024).toString('latin1')).toContain('%%EOF');
 });
 test('AL-008 Bookmark dan Reading List @write @P1', async ({ session }) => {
   writes();
