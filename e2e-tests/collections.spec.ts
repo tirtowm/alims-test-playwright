@@ -285,13 +285,24 @@ test('AL-029 Terima edisi serial @write @P2', async ({ session }) => {
   await dialog.locator('[name=reason]').fill(volume);
   await dialog.getByRole('button',{name:'Save changes'}).click();
   const issue=p.locator('article.serial-issue').filter({has:p.getByRole('heading',{name:'Volume '+volume+' · Issue number 1',exact:true})});
+  async function findIssuePage() {
+    const visited = new Set<string>();
+    while (!(await issue.count())) {
+      const next = p.locator('a[rel="next"]:visible').first();
+      if (!(await next.count()) || visited.has(p.url())) break;
+      visited.add(p.url());
+      await next.click();
+    }
+    await expect(issue).toHaveCount(1);
+  }
+  await findIssuePage();
   await expect(issue.getByText('Awaiting receipt',{exact:true}).filter({visible:true})).toBeVisible();
   await issue.getByRole('button',{name:f.receiveLabel,exact:true}).click();
   const form = issue.locator('form[action$="/receive"]');
   await form.locator('[name=notes]').fill(fresh('Penerimaan serial'));
   await form.getByRole('button',{name:f.receiveLabel}).click();
   await p.reload();
-  await expect(issue).toHaveCount(1);
+  await findIssuePage();
   await expect(issue).toContainText('1 / 1');
 });
 test('AL-030 Catat pengadaan @write @P2', async ({ session }) => {
