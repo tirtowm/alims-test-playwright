@@ -102,11 +102,26 @@ jobs:
         uses: ./.github/actions/qa-dependencies
 
       - name: Unduh blob laporan spec
-        uses: actions/download-artifact@v4
-        with:
-          pattern: alims-blob-*
-          path: qa-blobs
-          merge-multiple: true
+        env:
+          QA_SPECS: ${{ needs.plan.outputs.specs }}
+        shell: powershell
+        run: |
+          @"
+          import { DefaultArtifactClient } from '@actions/artifact';
+          const client = new DefaultArtifactClient();
+          const { artifacts } = await client.listArtifacts({ latest: true });
+          for (const [index, spec] of JSON.parse(process.env.QA_SPECS).entries()) {
+            const name = 'alims-blob-' + index;
+            const artifact = artifacts.find(item => item.name === name);
+            if (!artifact?.digest) throw new Error('Blob atau digest tidak tersedia: ' + spec);
+            console.log('Mengunduh ' + name + ' untuk ' + spec);
+            const result = await client.downloadArtifact(artifact.id, {
+              path: 'qa-blobs', expectedHash: artifact.digest,
+            });
+            if (result.digestMismatch) throw new Error('Digest blob berbeda: ' + spec);
+          }
+          "@ | node --input-type=module -
+          exit $LASTEXITCODE
 
       - name: Gabungkan laporan HTML
         env:
