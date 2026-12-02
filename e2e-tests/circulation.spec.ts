@@ -160,7 +160,7 @@ for (const [id, kind] of [
       await form.locator('[name=recommendation]').fill('[Playwright] Pemeriksaan '+barcode);
       await form.getByRole('checkbox').check();
       await form.getByRole('button',{name:'Save handling record'}).click();
-      await staff.goto('/staff/incidents?q='+barcode);
+      await visit(staff,'/staff/incidents?q='+barcode);
       const incident=row(staff,barcode);
       await expect(incident).toHaveCount(1);
       await incident.getByRole('link',{name:'Review case'}).click();
