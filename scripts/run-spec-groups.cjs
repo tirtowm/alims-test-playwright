@@ -50,10 +50,10 @@ module.exports = async function runGroups({ github, context, core, exec, spec, g
       if (retestFailures) for (const suite of suites) collectFailures(suite, []);
       const allFailuresQueued = stats.unexpected > 0 && queue.size - queuedBefore === stats.unexpected;
       if (errors?.length || ((code !== 0 || stats.unexpected > 0) && !allFailuresQueued)) failed = true;
-      if (stats.unexpected) await reportIssues({ github, context, reportFile: json });
       if (!fs.existsSync(blob)) throw new Error('Laporan blob tidak terbentuk.');
       fs.renameSync(blob, path.join(blobs, 'group-' + (groupIndex + index) + '.zip'));
       summary.push([file, stats.expected, stats.flaky, stats.unexpected, stats.skipped].map(String));
+      if (stats.unexpected) await reportIssues({ github, context, reportFile: json });
     } catch (error) {
       core.error(file + ': ' + error.message);
       failed = true;
