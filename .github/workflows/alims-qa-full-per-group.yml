@@ -86,6 +86,9 @@ jobs:
           }
 
   report:
+    permissions:
+      contents: read
+      actions: read
     needs: [plan, test]
     if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: [self-hosted, Windows, X64, alims-dev]
@@ -103,20 +106,24 @@ jobs:
 
       - name: Unduh blob laporan spec
         env:
+          GH_TOKEN: ${{ github.token }}
           QA_SPECS: ${{ needs.plan.outputs.specs }}
         shell: powershell
         run: |
           @"
           import { DefaultArtifactClient } from '@actions/artifact';
           const client = new DefaultArtifactClient();
-          const { artifacts } = await client.listArtifacts({ latest: true });
+          const [repositoryOwner, repositoryName] = process.env.GITHUB_REPOSITORY.split('/');
+          const findBy = { repositoryOwner, repositoryName, token: process.env.GH_TOKEN,
+            workflowRunId: Number(process.env.GITHUB_RUN_ID) };
+          const { artifacts } = await client.listArtifacts({ latest: true, findBy });
           for (const [index, spec] of JSON.parse(process.env.QA_SPECS).entries()) {
             const name = 'alims-blob-' + index;
             const artifact = artifacts.find(item => item.name === name);
             if (!artifact?.digest) throw new Error('Blob atau digest tidak tersedia: ' + spec);
             console.log('Mengunduh ' + name + ' untuk ' + spec);
             const result = await client.downloadArtifact(artifact.id, {
-              path: 'qa-blobs', expectedHash: artifact.digest,
+              path: 'qa-blobs', expectedHash: artifact.digest, findBy,
             });
             if (result.digestMismatch) throw new Error('Digest blob berbeda: ' + spec);
           }
